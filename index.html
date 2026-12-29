@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Handball Argentina — Edición Estudio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#080d16; --panel:#101929; --border:#22324c; --border-hi:#344d75; --gold:#e5b842; --gold-hi:#f7d97e; --celeste:#38bdf8; --text:#f3f6fb; --muted:#8ea0bc; --ok:#34d399; --bad:#f87171; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; min-height:100vh; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+    body { background-image:radial-gradient(ellipse 90% 42% at 50% -10%,rgba(44,72,117,.36),transparent 70%),linear-gradient(180deg,#080d16 0%,#0a111d 60%,#060a11 100%); }
+    .app { max-width:1140px; margin:0 auto; padding:18px 16px 44px; }
+    @media (max-width:768px) { .app { padding:56px 12px 24px; } }
+    .fc { font-family:'Barlow Condensed',system-ui,sans-serif; letter-spacing:.03em; }
+    .tabn { font-variant-numeric:tabular-nums; }
+    .hidden { display:none !important; }
+    button { font-family:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; color:inherit; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    button svg, button::before, button::after, .np { pointer-events:none !important; }
+    .panel { background:linear-gradient(180deg,rgba(16,25,41,.98),rgba(11,18,30,.99)); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 14px 32px rgba(0,0,0,.5); margin-bottom:14px; }
+    .btn { font-family:'Barlow Condensed',sans-serif; font-weight:800; letter-spacing:.05em; text-transform:uppercase; border-radius:8px; border:1px solid var(--border-hi); padding:10px 15px; font-size:.94rem; display:inline-flex; align-items:center; justify-content:center; gap:7px; background:linear-gradient(180deg,#1b2840,#121c2e); color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.35); }
+    .btn:active:not(:disabled) { transform:scale(.985); }
+    .btn-gold { background:linear-gradient(180deg,#f2ca58,#c4911e); color:#150e00; border-color:#fae08e; }
+    .btn-cel { background:linear-gradient(180deg,#38bdf8,#0284c7); color:#041322; border-color:#7dd3fc; }
+    .hdr-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .nav-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; margin-top:10px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:4px; background:#080d16; padding:4px; border-radius:8px; border:1px solid var(--border); flex:1 1 auto; }
+    .tbtn { flex:1 1 auto; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:.88rem; letter-spacing:.05em; text-transform:uppercase; padding:8px 10px; border-radius:6px; border:1px solid transparent; background:transparent; color:var(--muted); text-align:center; white-space:nowrap; }
+    .tbtn.active { background:var(--gold); color:#150e00; border-color:var(--gold-hi); }
+    /* Stepper limpio sin superposición */
+    .stepper { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid #1a273e; }
+    @media (min-width:720px) { .stepper { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .sitem { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; min-width:0; overflow:hidden; background:#0b121e; border:1px solid #1c2a42; opacity:.62; }
+    .sitem.active { background:#17253d; border-color:var(--gold); opacity:1; }
+    .sitem.done { opacity:.9; border-color:#2d4369; }
+    .snum { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:.76rem; padding:2px 6px; border-radius:4px; background:#1e2d47; color:var(--muted); flex-shrink:0; }
+    .sitem.active .snum { background:var(--gold); color:#150e00; }
+    .sitem.done .snum { background:#283c5f; color:var(--gold-hi); }
+    .stxt { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:.84rem; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .deck-row { margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 11px; border-radius:8px; background:#090f1a; border:1px solid #1b2940; }
+    /* Layouts */
+    .g2 { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:720px) { .g2 { grid-template-columns:1fr 1fr; } }
+    .cfg { width:100%; text-align:left; padding:11px 13px; border-radius:9px; background:#0b1320; border:2px solid #1f304b; display:block; }
+    .cfg.sg { background:#17243c; border-color:var(--gold); }
+    .cfg.sb { background:#14233a; border-color:var(--celeste); }
+    .clubs-g { display:grid; grid-template-columns:1fr; gap:9px; }
+    @media (min-width:540px) { .clubs-g { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:980px) { .clubs-g { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .ccard { width:100%; text-align:left; padding:10px 11px; border-radius:9px; background:#0b1320; border:2px solid #1e2e49; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .ccard.sel { background:#182742; border-color:var(--gold); }
+    /* Cartas UT */
+    .cwrap { display:flex; flex-wrap:wrap; justify-content:center; gap:13px; }
+    .utb, .utd { width:202px; height:296px; position:relative; border:none; background:transparent; padding:0; text-align:left; flex-shrink:0; }
+    .utb:hover { transform:translateY(-3px); }
+    .ut-sh { width:100%; height:100%; position:relative; clip-path:polygon(13% 2%,36% 2%,50% 0%,64% 2%,87% 2%,98% 10%,98% 28%,95% 33%,98% 38%,98% 79%,50% 99%,2% 79%,2% 38%,5% 33%,2% 28%,2% 10%); padding:11px 12px 17px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+    @keyframes hs { 0%{transform:translateX(-160%) skewX(-20deg)} 100%{transform:translateX(260%) skewX(-20deg)} }
+    .shim { position:absolute; top:0; bottom:0; left:0; width:54%; background:linear-gradient(90deg,transparent,rgba(56,189,248,.26),rgba(247,217,126,.38),rgba(236,72,153,.26),transparent); animation:hs 3.2s infinite; }
+    .t-especial { background:radial-gradient(circle at 20% 18%,rgba(56,189,248,.32),transparent 46%),radial-gradient(circle at 80% 24%,rgba(236,72,153,.28),transparent 48%),linear-gradient(155deg,#131c36 0%,#090e1d 45%,#221530 78%,#362508 100%); color:#fff8e7; }
+    .t-elite { background:radial-gradient(circle at 50% 22%,rgba(255,250,224,.55),transparent 55%),linear-gradient(155deg,#f7e19c 0%,#d4a63c 38%,#9b7016 78%,#5b3e06 100%); color:#211502; }
+    .t-oro { background:radial-gradient(circle at 50% 22%,rgba(224,242,254,.25),transparent 55%),linear-gradient(155deg,#e2ecf5 0%,#8ba2ba 35%,#38495e 74%,#192230 100%); color:#f4f8fc; }
+    .t-promesa { background:radial-gradient(circle at 50% 22%,rgba(255,214,178,.22),transparent 55%),linear-gradient(155deg,#e2ab7d 0%,#a86636 38%,#5c3114 78%,#2b1506 100%); color:#fff5ed; }
+    /* Opciones y Cancha */
+    .opts-g { display:grid; grid-template-columns:1fr; gap:8px; }
+    @media (min-width:680px) { .opts-g { grid-template-columns:1fr 1fr; } }
+    .obtn { width:100%; text-align:left; padding:11px 12px; border-radius:8px; background:#111c2e; border:1.5px solid #273957; display:flex; align-items:center; gap:9px; font-size:.9rem; font-weight:600; line-height:1.35; }
+    .obtn.ok { background:#0d2e22 !important; border-color:#34d399 !important; color:#ecfdf5 !important; }
+    .obtn.bad { background:#33141b !important; border-color:#f87171 !important; color:#fef2f2 !important; }
+    .court { position:relative; width:100%; height:295px; border-radius:10px; overflow:hidden; border:1.5px solid #2a3e61; background:linear-gradient(180deg,#102a49,#0b1e36); }
+    .cnode { position:absolute; transform:translate(-50%,-50%); width:88px; padding:4px 5px; border-radius:7px; text-align:center; background:rgba(8,13,22,.92); border:1px dashed #4a628a; }
+    @media (min-width:640px) { .cnode { width:120px; padding:5px 7px; } }
+    .cnode.f { border-style:solid; border-color:var(--gold); }
+    .cnode.c { border:2px solid var(--gold-hi); background:rgba(34,27,12,.95); }
+    .brk-g { display:grid; grid-template-columns:1fr; gap:11px; }
+    @media (min-width:860px) { .brk-g { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .lad-g { display:grid; grid-template-columns:1fr; gap:9px; }
+    @media (min-width:780px) { .lad-g { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+    .sb-g { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; }
+    .sev-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+    @media (min-width:620px) { .sev-g { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media (min-width:980px) { .sev-g { grid-template-columns:repeat(7,minmax(0,1fr)); } }
+    .garch { max-width:420px; margin:10px auto 0; padding:10px 10px 0; border-radius:9px 9px 0 0; border:6px solid #e2e8f0; border-bottom:none; background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 14px),#091220; box-shadow:inset 0 0 0 3px #cc141d; }
+    .zg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; padding-bottom:10px; }
+    .zbtn { padding:13px 6px; border-radius:6px; border:1.5px solid var(--celeste); background:rgba(14,34,61,.92); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:.9rem; text-transform:uppercase; }
+    .zbtn:active { background:var(--celeste); color:#041322; }
+    .mcols { display:grid; grid-template-columns:1fr; gap:11px; }
+    @media (min-width:860px) { .mcols { grid-template-columns:7fr 5fr; } }
+    .flts { display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:12px; }
+    @media (min-width:680px) { .flts { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    input[type="text"], select { width:100%; padding:9px 11px; border-radius:8px; background:#090f1a; border:1px solid #263857; color:var(--text); font-size:.88rem; font-family:inherit; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="panel" style="padding:14px;">
+      <div class="hdr-row">
+        <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+          <svg viewBox="0 0 56 64" width="38" height="44" class="np" style="flex-shrink:0;">
+            <polygon points="28,2 53,10 49,45 28,62 7,45 3,10" fill="#0c1524" stroke="#e5b842" stroke-width="3"/>
+            <rect x="12" y="11" width="9" height="35" fill="#75aadb"/><rect x="23.5" y="11" width="9" height="41" fill="#fff"/><rect x="35" y="11" width="9" height="35" fill="#75aadb"/>
+            <rect x="9" y="24" width="38" height="15" fill="#080d16"/>
+            <text x="28" y="35.5" text-anchor="middle" fill="#f7d97e" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13" letter-spacing="1.2">CAH</text>
+          </svg>
+          <div style="min-width:0;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+              <h1 class="fc" style="font-size:1.55rem;font-weight:900;line-height:1;text-transform:uppercase;">HANDBALL ARGENTINA</h1>
+              <span class="fc" style="font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:4px;background:#261e0c;color:#f7d97e;border:1px solid #75591b;text-transform:uppercase;">EDICIÓN ESTUDIO 2026</span>
+            </div>
+            <p style="font-size:.73rem;color:var(--muted);margin-top:2px;">Draft Reglamentario · Súper 8 Fe.Me.Bal. · Copa Leyendas · 105 Trivias</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <nav class="tabs" aria-label="Menú">
+          <button type="button" class="tbtn active" id="tab-play" data-action="tab" data-tab="play">COMPETENCIA</button>
+          <button type="button" class="tbtn" id="tab-streak" data-action="tab" data-tab="streak">RACHA TRIVIA</button>
+          <button type="button" class="tbtn" id="tab-catalog" data-action="tab" data-tab="catalog">GALERÍA (86)</button>
+        </nav>
+        <button type="button" class="btn" id="btn-sfx" data-action="toggle-sfx" style="padding:7px 11px;font-size:.78rem;">SFX ON</button>
+      </div>
+
+      <div id="stepper-bar" class="stepper">
+        <div id="st-home" class="sitem active"><span class="snum tabn">01</span><span class="stxt">Configuración</span></div>
+        <div id="st-draft" class="sitem"><span class="snum tabn">02</span><span class="stxt">Draft 7 Puestos</span></div>
+        <div id="st-s8" class="sitem"><span class="snum tabn">03</span><span class="stxt">Cuadro / Escalera</span></div>
+        <div id="st-match" class="sitem"><span class="snum tabn">04</span><span class="stxt">Partido en Vivo</span></div>
+      </div>
+
+      <div class="deck-row">
+        <span id="deck-txt" class="fc tabn" style="font-size:.8rem;font-weight:800;color:#cbd5e1;text-transform:uppercase;">MAZO DE TRIVIA: 0 / 105 VISTAS</span>
+        <button type="button" class="fc" data-action="reset-deck" style="background:transparent;border:none;color:var(--gold);font-weight:800;font-size:.78rem;text-transform:uppercase;text-decoration:underline;">REINICIAR</button>
+      </div>
+    </header>
+
+    <!-- COMPETENCIA -->
+    <main id="view-play">
+      <section id="scr-home" class="panel">
+        <span class="fc" style="display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#16243b;color:#7dd3fc;border:1px solid #2b446e;margin-bottom:7px;">Simulador Táctico y Coleccionable Masculino</span>
+        <h2 class="fc" style="font-size:1.78rem;font-weight:900;line-height:1.05;text-transform:uppercase;margin-bottom:7px;">ARMÁ TU SIETE TITULAR, LEÉ LA DEFENSA RIVAL Y SALÍ CAMPEÓN</h2>
+        <p style="font-size:.86rem;color:var(--muted);line-height:1.45;margin-bottom:14px;">Reclutá 1 jugador por puesto oficial (ARQ, EI, LI, CE, LD, ED, PI) con el mazo de 105 trivias y disputá el Súper 8 Oficial 2026 o la Copa Leyendas gestionando energía, marcas personales, exclusiones y 9 situaciones tácticas reales.</p>
+
+        <div class="g2" style="margin-bottom:14px;">
+          <div style="background:#0a111d;border:1px solid #1d2c46;border-radius:10px;padding:11px;">
+            <div class="fc" style="font-size:.76rem;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:7px;">1 · Modo de Torneo</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button type="button" class="cfg sg" id="tm-super8" data-action="set-mode" data-mode="super8">
+                <div class="np" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="fc" style="font-size:1rem;font-weight:900;text-transform:uppercase;">SÚPER 8 OFICIAL 2026</span>
+                  <span class="fc" id="tb-super8" style="font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:4px;background:var(--gold);color:#150e00;">ACTIVO</span>
+                </div>
+                <p class="np" style="font-size:.75rem;color:var(--muted);margin-top:2px;">Cuartos, Semis y Final con llaves oficiales Fe.Me.Bal.</p>
+              </button>
+              <button type="button" class="cfg" id="tm-leyendas" data-action="set-mode" data-mode="leyendas">
+                <div class="np" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="fc" style="font-size:1rem;font-weight:900;text-transform:uppercase;">COPA LEYENDAS (5 FINALES)</span>
+                  <span class="fc" id="tb-leyendas" style="font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:4px;background:#19273e;color:#94a3b8;">ELEGIR</span>
+                </div>
+                <p class="np" style="font-size:.75rem;color:var(--muted);margin-top:2px;">Escalera OVR 86 a 95 con Refuerzo Élite tras cada victoria.</p>
+              </button>
+            </div>
+          </div>
+
+          <div style="background:#0a111d;border:1px solid #1d2c46;border-radius:10px;padding:11px;">
+            <div class="fc" style="font-size:.76rem;font-weight:800;color:var(--celeste);text-transform:uppercase;margin-bottom:7px;">2 · Exigencia Táctica</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button type="button" class="cfg sb" id="dm-comp" data-action="set-diff" data-diff="competitivo">
+                <div class="np" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="fc" style="font-size:1rem;font-weight:900;text-transform:uppercase;">LIGA DE HONOR (COMPETITIVO)</span>
+                  <span class="fc" id="db-comp" style="font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:4px;background:var(--celeste);color:#041322;">ACTIVO</span>
+                </div>
+                <p class="np" style="font-size:.75rem;color:var(--muted);margin-top:2px;">Partidos equilibrados decididos por rotación y lectura defensiva.</p>
+              </button>
+              <button type="button" class="cfg" id="dm-imp" data-action="set-diff" data-diff="implacable">
+                <div class="np" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="fc" style="font-size:1rem;font-weight:900;text-transform:uppercase;">ÉLITE IMPLACABLE (+OVR RIVAL)</span>
+                  <span class="fc" id="db-imp" style="font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:4px;background:#19273e;color:#94a3b8;">ELEGIR</span>
+                </div>
+                <p class="np" style="font-size:.75rem;color:var(--muted);margin-top:2px;">Rivales potenciados y defensa agresiva sin margen de error.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:8px;">
+          <h3 class="fc" style="font-size:1.16rem;font-weight:900;text-transform:uppercase;">3 · Elegí tu Club Representativo</h3>
+          <span style="font-size:.73rem;color:var(--muted);">S.A.G. Villa Ballester con Media fija 85 · Camisetas fieles 2026</span>
+        </div>
+        <div id="home-clubs" class="clubs-g" style="margin-bottom:14px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-radius:10px;background:#0a111d;border:1px solid #253859;">
+          <button type="button" class="btn btn-gold" data-action="start-draft" style="flex:1 1 240px;padding:14px 16px;font-size:1.05rem;">INICIAR DRAFT (7 PUESTOS)</button>
+          <button type="button" class="btn btn-cel" data-action="quick-draft" style="flex:1 1 210px;padding:14px 14px;font-size:.96rem;">DRAFT RÁPIDO ALEATORIO</button>
+        </div>
+
+        <div style="margin-top:14px;padding:13px;border-radius:10px;background:#0a101b;border:1px solid #1f304b;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:15px;">
+          <div id="volpi-preview"></div>
+          <div style="max-width:440px;">
+            <span class="fc" style="font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:4px;background:#261d0a;color:#f7d97e;border:1px solid #7c5e18;text-transform:uppercase;">Carta Suprema · Especial GOAT 99</span>
+            <h4 class="fc" style="font-size:1.35rem;font-weight:900;text-transform:uppercase;margin-top:4px;">Franco Volpi Siu — N.S. de Luján (#7 · ED)</h4>
+            <p style="font-size:.81rem;color:var(--muted);line-height:1.44;margin-top:3px;">Camiseta oficial roja con mangas raglan azul Francia y paneles laterales blancos. Al llegar a <strong style="color:#fff;">Extremo Derecho (ED)</strong> y acertar la pregunta <strong style="color:#f7d97e;">Muy Difícil</strong> en el primer intento, aparece garantizado entre tus 3 opciones.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 DRAFT -->
+      <section id="scr-draft" class="panel hidden">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;padding-bottom:11px;margin-bottom:11px;border-bottom:1px solid #1d2c46;">
+          <div>
+            <div id="dr-kicker" class="fc tabn" style="font-size:.76rem;font-weight:800;color:var(--gold);text-transform:uppercase;">PUESTO 1 DE 7</div>
+            <h2 id="dr-title" class="fc" style="font-size:1.72rem;font-weight:900;text-transform:uppercase;">ARQUERO (ARQ)</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <div id="dr-club" style="display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:7px;background:#0b121e;border:1px solid #223452;font-size:.8rem;font-weight:700;"></div>
+            <div id="dr-ovr" class="fc tabn" style="padding:5px 10px;border-radius:7px;background:#261e0c;border:1px solid #7c5e18;color:#f7d97e;font-weight:900;font-size:.88rem;">MEDIA: --</div>
+          </div>
+        </div>
+        <div id="dr-ladder" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:11px;"></div>
+
+        <div id="dr-qbox" style="background:#0a111d;border:1px solid #223452;border-radius:10px;padding:13px;margin-bottom:13px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span id="dr-qbadge" class="fc"></span>
+            <span id="dr-volpi-tag" class="fc hidden" style="font-size:.73rem;font-weight:900;padding:3px 8px;border-radius:4px;background:#261d0a;color:#f7d97e;border:1px solid #7c5e18;text-transform:uppercase;">Acierto desbloquea a Franco Volpi Siu 99</span>
+          </div>
+          <p id="dr-qtext" style="font-size:1rem;font-weight:700;line-height:1.4;margin-bottom:11px;"></p>
+          <div id="dr-qopts" class="opts-g"></div>
+          <div id="dr-qfb" class="hidden"></div>
+          <div id="dr-qnext" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="dr-pickbox" class="hidden" style="background:#0a111d;border:2px solid var(--gold);border-radius:10px;padding:14px;margin-bottom:13px;">
+          <div class="fc" style="font-size:.75rem;font-weight:800;color:var(--gold);text-transform:uppercase;">Tocá una carta para sumarla a tu 7 titular</div>
+          <h3 id="dr-picktitle" class="fc" style="font-size:1.35rem;font-weight:900;text-transform:uppercase;margin-bottom:11px;">ELEGÍ TU JUGADOR</h3>
+          <div id="dr-pickcards" class="cwrap"></div>
+        </div>
+
+        <div style="background:#0a101b;border:1px solid #1e2e49;border-radius:10px;padding:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="fc" style="font-size:.84rem;font-weight:800;text-transform:uppercase;">Pizarra 2D · Pista Oficial 40x20m</span>
+            <span style="font-size:.71rem;color:var(--muted);">Sin duplicados</span>
+          </div>
+          <div class="court">
+            <svg viewBox="0 0 800 360" preserveAspectRatio="none" class="np" style="position:absolute;inset:0;width:100%;height:100%;">
+              <path d="M 150 0 L 150 42 A 190 140 0 0 0 340 182 L 460 182 A 190 140 0 0 0 650 42 L 650 0 Z" fill="#163a66" stroke="#d8e4f2" stroke-width="2.5" opacity=".82"/>
+              <path d="M 65 0 L 65 52 A 275 215 0 0 0 340 268 L 460 268 A 275 215 0 0 0 735 52 L 735 0" fill="none" stroke="#8fb1d6" stroke-width="2" stroke-dasharray="10 8" opacity=".6"/>
+              <line x1="382" y1="216" x2="418" y2="216" stroke="#e5b842" stroke-width="3"/><line x1="388" y1="118" x2="412" y2="118" stroke="#fff" stroke-width="2"/>
+              <rect x="355" y="0" width="90" height="9" fill="#cc141d" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div id="court-nodes" style="position:relative;z-index:2;width:100%;height:100%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 CUADRO / ESCALERA -->
+      <section id="scr-s8" class="panel hidden">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #1d2c46;">
+          <div>
+            <div id="hub-kicker" class="fc" style="font-size:.75rem;font-weight:800;color:var(--gold);text-transform:uppercase;">LA CASA DEL HANDBALL</div>
+            <h2 id="hub-title" class="fc" style="font-size:1.75rem;font-weight:900;text-transform:uppercase;">SÚPER 8 OFICIAL 2026</h2>
+            <p id="hub-sub" style="font-size:.79rem;color:var(--muted);"></p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            <button type="button" id="btn-hub-mode" class="btn" data-action="switch-hub-mode" style="font-size:.8rem;padding:8px 11px;">Ir a Copa Leyendas</button>
+            <button type="button" class="btn" data-action="toggle-squad" style="font-size:.8rem;padding:8px 11px;">Mis 7 Cartas</button>
+            <button type="button" id="btn-hub-play" class="btn btn-gold" data-action="play-match" style="font-size:.96rem;padding:10px 15px;">JUGAR PARTIDO</button>
+          </div>
+        </div>
+        <div id="hub-reinforce" class="hidden" style="background:#0b1527;border:2px solid var(--celeste);border-radius:10px;padding:13px;margin-bottom:13px;"></div>
+        <div id="hub-banner" class="hidden"></div>
+        <div id="hub-bracket" class="brk-g"></div>
+        <div id="hub-ladder" class="lad-g hidden"></div>
+        <div id="hub-drawer" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid #1d2c46;">
+          <h3 class="fc" style="font-size:1.18rem;font-weight:900;text-transform:uppercase;margin-bottom:9px;">Tu Siete Titular</h3>
+          <div id="hub-cards" class="cwrap"></div>
+        </div>
+      </section>
+
+      <!-- 04 PARTIDO EN VIVO -->
+      <section id="scr-match" class="panel hidden">
+        <div style="background:#090f1a;border:1px solid #253757;border-radius:10px;padding:11px;margin-bottom:11px;">
+          <div class="fc" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid #18253b;font-size:.73rem;color:var(--muted);">
+            <span id="m-stage" style="font-weight:800;text-transform:uppercase;">CUARTOS DE FINAL</span>
+            <span id="m-diff" style="font-weight:800;color:var(--celeste);text-transform:uppercase;">LIGA DE HONOR</span>
+          </div>
+          <div class="sb-g">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <div id="m-hcrest" style="flex-shrink:0;"></div>
+              <div style="min-width:0;">
+                <div id="m-hname" class="fc" style="font-size:1.08rem;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+                <div id="m-hovr" class="fc tabn" style="font-size:.75rem;color:var(--gold);font-weight:800;"></div>
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <div class="fc tabn" style="font-size:2.05rem;font-weight:900;line-height:1;background:#121d31;border:1px solid #2b4063;border-radius:8px;padding:5px 11px;">
+                <span id="m-hsc">0</span> <span style="color:#64748b;">:</span> <span id="m-asc">0</span>
+              </div>
+              <div style="margin-top:4px;display:flex;justify-content:center;align-items:center;gap:5px;">
+                <span id="m-per" class="fc" style="font-size:.69rem;font-weight:900;padding:1px 6px;border-radius:3px;background:var(--gold);color:#150e00;">1°T</span>
+                <span id="m-clk" class="fc tabn" style="font-size:.9rem;font-weight:800;">00:00</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:right;">
+              <div style="min-width:0;">
+                <div id="m-aname" class="fc" style="font-size:1.08rem;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+                <div id="m-aovr" class="fc tabn" style="font-size:.75rem;color:var(--muted);font-weight:800;"></div>
+              </div>
+              <div id="m-acrest" style="flex-shrink:0;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#0b1220;border:1px solid #1f304c;border-radius:10px;padding:10px;margin-bottom:11px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="fc" style="font-size:.8rem;font-weight:800;color:var(--gold);text-transform:uppercase;">7 Titulares · Energía y Estado (LIBRE / MARCADO / 2 MIN)</span>
+            <button type="button" id="btn-timeout" class="btn" data-action="timeout" style="padding:5px 10px;font-size:.76rem;border-color:#22c55e;">
+              <span class="np" style="background:#15803d;color:#fff;padding:1px 5px;border-radius:3px;font-weight:900;">T.M.</span>
+              <span class="np" id="txt-tm">MINUTO TÉCNICO (1)</span>
+            </button>
+          </div>
+          <div id="m-seven" class="sev-g"></div>
+        </div>
+
+        <div id="m-tacbox" class="hidden" style="background:#101b30;border:2px solid var(--gold);border-radius:10px;padding:14px;margin-bottom:11px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;">
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            <button type="button" id="btn-mpause" class="btn btn-gold" data-action="match-pause" style="padding:8px 13px;font-size:.84rem;">PAUSAR RELOJ</button>
+            <button type="button" id="btn-mspeed" class="btn tabn" data-action="match-speed" style="padding:8px 11px;font-size:.8rem;">VELOCIDAD: 1X</button>
+            <button type="button" id="btn-mback" class="btn btn-gold hidden" data-action="match-back" style="padding:9px 15px;font-size:.9rem;">VOLVER AL TORNEO</button>
+          </div>
+          <span style="font-size:.72rem;color:var(--muted);">Definir gasta 18% energía · Repetir 2 veces activa MARCA PERSONAL</span>
+        </div>
+
+        <div class="mcols">
+          <div style="background:#090f1a;border:1px solid #1d2c46;border-radius:9px;padding:10px;">
+            <div class="fc" style="font-size:.76rem;font-weight:800;color:var(--gold);text-transform:uppercase;padding-bottom:4px;margin-bottom:6px;border-bottom:1px solid #17243a;">Relato en Vivo</div>
+            <div id="m-feed" style="max-height:240px;overflow-y:auto;font-size:.82rem;line-height:1.42;"></div>
+          </div>
+          <div style="background:#090f1a;border:1px solid #1d2c46;border-radius:9px;padding:10px;">
+            <div class="fc" style="font-size:.76rem;font-weight:800;color:var(--gold);text-transform:uppercase;padding-bottom:4px;margin-bottom:6px;border-bottom:1px solid #17243a;">Goleadores</div>
+            <div id="m-scorers" style="font-size:.79rem;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RACHA TRIVIA -->
+    <section id="view-streak" class="panel hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid #1d2c46;">
+        <div>
+          <div class="fc" style="font-size:.75rem;font-weight:800;color:var(--celeste);text-transform:uppercase;">Supervivencia · 3 Vidas</div>
+          <h2 class="fc" style="font-size:1.75rem;font-weight:900;text-transform:uppercase;">RACHA TRIVIA (105 PREGUNTAS)</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div style="padding:4px 10px;border-radius:7px;background:#0a111d;border:1px solid #263959;text-align:center;">
+            <div class="fc" style="font-size:.65rem;color:var(--muted);text-transform:uppercase;">Récord</div>
+            <div id="sk-best" class="fc tabn" style="font-size:1.3rem;font-weight:900;color:var(--gold-hi);line-height:1;">0</div>
+          </div>
+          <button type="button" class="btn" data-action="tab" data-tab="play" style="padding:8px 12px;font-size:.82rem;">Volver</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:9px;background:#0a111d;border:1px solid #1e2e49;margin-bottom:11px;">
+        <div style="display:flex;gap:18px;">
+          <div><span class="fc" style="font-size:.7rem;color:var(--muted);text-transform:uppercase;display:block;">Racha</span><span id="sk-curr" class="fc tabn" style="font-size:1.6rem;font-weight:900;">0</span></div>
+          <div><span class="fc" style="font-size:.7rem;color:var(--muted);text-transform:uppercase;display:block;">Vidas</span><span id="sk-lives" class="fc tabn" style="font-size:1.3rem;font-weight:900;color:var(--celeste);">3 / 3</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <select id="sk-mode" style="width:auto;min-width:190px;">
+            <option value="PROG">Dificultad Progresiva</option>
+            <option value="E">Fácil (Reglas y Cancha)</option>
+            <option value="M">Media (Táctica y Clubes)</option>
+            <option value="H">Muy Difícil (Récords e Historia)</option>
+          </select>
+          <button type="button" class="btn btn-gold" data-action="sk-reset" style="padding:8px 12px;font-size:.82rem;">Nueva Racha</button>
+        </div>
+      </div>
+
+      <div style="background:#0a111d;border:1px solid #223452;border-radius:10px;padding:14px;">
+        <span id="sk-badge" class="fc" style="display:inline-block;font-size:.73rem;font-weight:900;padding:3px 8px;border-radius:4px;background:#162842;color:#bae6fd;margin-bottom:8px;text-transform:uppercase;">PREGUNTA</span>
+        <p id="sk-qtext" style="font-size:1.02rem;font-weight:700;line-height:1.4;margin-bottom:12px;"></p>
+        <div id="sk-opts" class="opts-g"></div>
+        <div id="sk-fb" class="hidden"></div>
+        <div id="sk-next" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="view-catalog" class="panel hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:11px;margin-bottom:11px;border-bottom:1px solid #1d2c46;">
+        <div>
+          <div class="fc" style="font-size:.75rem;font-weight:800;color:var(--gold);text-transform:uppercase;">Colección Oficial Masculina</div>
+          <h2 class="fc" style="font-size:1.75rem;font-weight:900;text-transform:uppercase;">GALERÍA DE 86 CARTAS</h2>
+        </div>
+        <button type="button" class="btn btn-gold" data-action="tab" data-tab="play" style="padding:8px 13px;font-size:.82rem;">Volver</button>
+      </div>
+      <div id="cat-pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+      <div class="flts">
+        <input type="text" id="cat-q" placeholder="Buscar jugador o club..." />
+        <select id="cat-tier">
+          <option value="ALL">Todos los rangos</option>
+          <option value="especial">Especial GOAT (99)</option>
+          <option value="elite">Élite (90-96)</option>
+          <option value="oro">Titular de Oro (82-89)</option>
+          <option value="promesa">Promesa de Liga (75-81)</option>
+        </select>
+        <select id="cat-club">
+          <option value="ALL">Todos los clubes</option>
+          <option value="ballester">S.A.G. Villa Ballester</option>
+          <option value="lujan">N.S. de Luján</option>
+          <option value="dorrego">Dorrego Handball</option>
+          <option value="sedalo">S.E.D.A.L.O.</option>
+          <option value="argentinos">Argentinos Juniors</option>
+          <option value="sanfer">San Fernando Handball</option>
+          <option value="quilmes">A.A.C.F. Quilmes</option>
+          <option value="ferro">Ferro Carril Oeste</option>
+          <option value="sagab">SAG Lomas</option>
+          <option value="argentina">Los Gladiadores</option>
+          <option value="europa">Legión Europea</option>
+        </select>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:8px;background:#090f1a;border:1px solid #22324c;">
+          <span id="cat-total" class="fc tabn" style="font-weight:800;font-size:.88rem;">86 CARTAS</span>
+          <button type="button" class="fc" data-action="cat-reset" style="background:transparent;border:none;color:var(--gold);font-weight:800;font-size:.78rem;text-transform:uppercase;text-decoration:underline;">Limpiar</button>
+        </div>
+      </div>
+      <div id="cat-grid" class="cwrap"></div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* 1. STORAGE Y AUDIO BLINDADOS PARA WEBVIEW MÓVIL */
+    const mem = {};
+    const sGet = (k) => { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch (e) { return mem[k] ?? null; } };
+    const sSet = (k, v) => { mem[k] = String(v); try { localStorage.setItem(k, String(v)); } catch (e) {} };
+
+    let sfxOn = true, actx = null;
+    function sfx(kind) {
+      if (!sfxOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!actx) actx = new AC();
+        if (actx.state === "suspended") actx.resume().catch(() => {});
+        const t = actx.currentTime;
+        const tone = (tp, f1, f2, d, v, dl = 0) => {
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = tp; o.frequency.setValueAtTime(f1, t + dl);
+          if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dl + d);
+          g.gain.setValueAtTime(v, t + dl); g.gain.exponentialRampToValueAtTime(0.001, t + dl + d);
+          o.connect(g).connect(actx.destination); o.start(t + dl); o.stop(t + dl + d + 0.01);
+        };
+        if (kind === "tap") tone("triangle", 510, 740, 0.04, 0.045);
+        else if (kind === "ok") { tone("sine", 392, 0, 0.16, 0.06, 0); tone("sine", 523.25, 0, 0.2, 0.06, 0.06); }
+        else if (kind === "goat") [392, 493.88, 587.33, 783.99].forEach((f, i) => tone("sine", f, 0, 0.2, 0.06, i * 0.05));
+        else if (kind === "bad") tone("sawtooth", 190, 128, 0.15, 0.05);
+        else if (kind === "whistle") tone("sine", 2520, 2450, 0.16, 0.05);
+      } catch (e) {}
+    }
+
+    /* 2. CLUBES Y CAMISETAS SVG EXACTAS (BALLESTER FIJO EN 85) */
+    const CLUBS = {
+      ballester: { name:"S.A.G. Villa Ballester", short:"SAGVB", rating:85, sub:"San Martín · Media fija 85", ai:["Diego Simonet","Sebastián Simonet","Julián Souto Cueto","Francisco Soto R.","Mariano Cánepa"], gk:"Andrés Pinter" },
+      lujan:     { name:"N.S. de Luján", short:"LUJ", rating:85, sub:"San Martín · Campeón Clausura", ai:["Franco Volpi Siu","Lucas Obregón","Nicolás La Delfa","Guido Albarello","Francisco Colombo","Santino Lucci"], gk:"Simón Viera" },
+      dorrego:   { name:"Dorrego Handball", short:"DOR", rating:85, sub:"Morón · Liga de Honor Oro", ai:["Santiago Silva","Martín \"Pipo\" Arrom","Bautista Arrom","Juan Pares"], gk:"Enzo Ferrando" },
+      sedalo:    { name:"S.E.D.A.L.O.", short:"SED", rating:84, sub:"Lanús Oeste · Liga de Honor Oro", ai:["Matías Nahuel Díaz","Tobías Ojea Cristino","Lucio Salvano","Lionel Moyano","Marcos Heredia Scagliotti"], gk:"Agustín Forlino" },
+      argentinos:{ name:"Argentinos Juniors", short:"AAAJ", rating:84, sub:"La Paternal · Liga de Honor Oro", ai:["Mateo Giménez","Tobías Pereyra Oyarzún","Ramiro Labartete","Ian Dujaut"], gk:"Alan Perznianko" },
+      sanfer:    { name:"San Fernando Handball", short:"SNF", rating:83, sub:"Zona Norte · Liga de Honor Oro", ai:["Federico Gastón Fernández","Juan Pablo Fernández","Kevin Santiago Urban","Gonzalo Nicolás Silvestre"], gk:"Arquero SNF" },
+      ferro:     { name:"Ferro Carril Oeste", short:"FCO", rating:83, sub:"Caballito · Liga de Honor Oro", ai:["Jeremías Bus","Primera línea FCO","Pivote FCO"], gk:"Arquero FCO" },
+      quilmes:   { name:"A.A.C.F. Quilmes", short:"QUI", rating:82, sub:"Quilmes · Liga de Honor Oro", ai:["Juan Gull","Tiago Jerónimo","Eric Gull"], gk:"Arquero QUI" },
+      sagab:     { name:"SAG Lomas", short:"SAG", rating:82, sub:"Lomas de Zamora", ai:["Bautista Torossian","Tobías Torossian"], gk:"Arquero SAG" },
+      argentina: { name:"Los Gladiadores", short:"ARG", rating:95, sub:"Selección Argentina", ai:["Diego Simonet","Eric Gull","Andrés Kogovsek","Federico Gastón Fernández","Gonzalo Carou"], gk:"Matías Schulz" },
+      europa:    { name:"All-Stars / Legión", short:"EUR", rating:92, sub:"Combinado Élite", ai:["Lucas Moscariello","Francisco Lombardi","Pedro Martínez Cami","Ramiro Martínez"], gk:"Juan Bar" }
+    };
+    const S8_SEEDS = [["sedalo","ferro"],["ballester","lujan"],["dorrego","quilmes"],["argentinos","sanfer"]];
+    const LEGENDS = [
+      { step:1, title:"San Fernando Sur-Centro", ck:"sanfer", ovr:86, ai:["Federico Gastón Fernández","Juan Pablo Fernández","Kevin Santiago Urban","Gonzalo Nicolás Silvestre"], gk:"Arquero SNF" },
+      { step:2, title:"Luján Campeón Clausura", ck:"lujan", ovr:88, ai:["Franco Volpi Siu","Lucas Obregón","Nicolás La Delfa","Guido Albarello","Santino Lucci"], gk:"Simón Viera" },
+      { step:3, title:"Ballester Dinastía Nacional", ck:"ballester", ovr:90, ai:["Diego Simonet","Sebastián Simonet","Andrés Kogovsek","Mariano Cánepa"], gk:"Andrés Pinter" },
+      { step:4, title:"All-Stars Fe.Me.Bal.", ck:"europa", ovr:92, ai:["Matías Nahuel Díaz","Tobías Ojea Cristino","Mateo Giménez","Lucas Obregón"], gk:"Agustín Forlino" },
+      { step:5, title:"Gladiadores Leyendas Doradas", ck:"argentina", ovr:95, ai:["Diego Simonet","Eric Gull","Andrés Kogovsek","Federico Gastón Fernández","Gonzalo Carou"], gk:"Matías Schulz" }
+    ];
+    const POS = [
+      { code:"ARQ", label:"Arquero", x:"50%", y:"16%" }, { code:"EI", label:"Extremo Izquierdo", x:"12%", y:"26%" },
+      { code:"LI", label:"Lateral Izquierdo", x:"23%", y:"75%" }, { code:"CE", label:"Central", x:"50%", y:"84%" },
+      { code:"LD", label:"Lateral Derecho", x:"77%", y:"75%" }, { code:"ED", label:"Extremo Derecho", x:"88%", y:"26%" },
+      { code:"PI", label:"Pivote", x:"50%", y:"48%" }
+    ];
+    const TIERS = {
+      especial:{ tag:"ESPECIAL GOAT", css:"t-especial", st:"#f7d97e" }, elite:{ tag:"ÉLITE", css:"t-elite", st:"#7a5309" },
+      oro:{ tag:"TITULAR DE ORO", css:"t-oro", st:"#bae6fd" }, promesa:{ tag:"PROMESA DE LIGA", css:"t-promesa", st:"#e2ab7d" }
+    };
+    const clubOvr = (ck) => ck === "ballester" ? 85 : (CLUBS[ck] ? CLUBS[ck].rating : 83);
+
+    function crestSVG(ck, w = 27, h = 31) {
+      const m = {
+        ballester:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#cc141d" stroke="#fff" stroke-width="2.4"/><polygon points="24,14 35,34 13,34" fill="#fff"/>`,
+        lujan:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#1d4ed8" stroke="#fff" stroke-width="2.4"/><path d="M24 7H41V30C41 40.5 24 48.5 24 48.5Z" fill="#dc2626"/><circle cx="24" cy="25" r="8" fill="#fff"/>`,
+        dorrego:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#1e40af" stroke="#38bdf8" stroke-width="2.4"/><rect x="8" y="21" width="32" height="8" fill="#fff"/>`,
+        sedalo:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#f8fafc" stroke="#111827" stroke-width="2.4"/><path d="M24 7H41V30C41 40.5 24 48.5 24 48.5Z" fill="#111827"/><line x1="24" y1="14" x2="24" y2="38" stroke="#b91c1c" stroke-width="2.6"/><line x1="15" y1="25" x2="33" y2="25" stroke="#b91c1c" stroke-width="2.6"/>`,
+        argentinos:`<circle cx="24" cy="27" r="20" fill="#143566" stroke="#fff" stroke-width="2"/><rect x="12" y="15" width="24" height="24" fill="#dc2626"/><polygon points="13,18 18,16 35,36 30,38" fill="#fff"/>`,
+        sanfer:`<circle cx="24" cy="27" r="20" fill="#0f294a" stroke="#0284c7" stroke-width="2"/><path d="M25 11C22 21 17 31 12 38L25 38Z" fill="#0284c7"/><path d="M27 17C33 23 36 30 37 38L27 38Z" fill="#ea580c"/>`,
+        ferro:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#15803d" stroke="#fff" stroke-width="2.4"/><text x="24" y="31" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">FCO</text>`,
+        quilmes:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#f8fafc" stroke="#172554" stroke-width="2.4"/><path d="M6 6H42V16H6Z" fill="#172554"/><text x="24" y="33" text-anchor="middle" fill="#172554" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">QUI</text>`,
+        sagab:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#18181b" stroke="#eab308" stroke-width="2.3"/><rect x="8" y="20" width="32" height="6" fill="#dc2626"/><rect x="8" y="26" width="32" height="6" fill="#eab308"/>`,
+        europa:`<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#0f172a" stroke="#d4af37" stroke-width="2.4"/><circle cx="24" cy="26" r="8" fill="none" stroke="#d4af37" stroke-width="2.2"/>`
+      };
+      const body = m[ck] || `<path d="M6 6H42V30C42 42 24 50 24 50C24 50 6 42 6 30Z" fill="#fff" stroke="#d4af37" stroke-width="2.4"/><rect x="9" y="7" width="9" height="35" fill="#75aadb"/><rect x="30" y="7" width="9" height="35" fill="#75aadb"/>`;
+      return `<svg viewBox="0 0 48 54" width="${w}" height="${h}" class="np">${body}</svg>`;
+    }
+
+    let jId = 0;
+    function jerseySVG(clubKey, num, isGK = false, w = 102, h = 96) {
+      const uid = "j" + (++jId);
+      const sL = isGK ? "M42 18L15 28L4 75L17 79L28 45L33 38Z" : "M42 18L13 31L21 51L33 43L33 35Z";
+      const sR = isGK ? "M78 18L105 28L116 75L103 79L92 45L87 38Z" : "M78 18L107 31L99 51L87 43L87 35Z";
+      let k = { t:"#fff", l:"#75aadb", r:"#75aadb", col:"#d4af37", cuf:"#d4af37", nc:"#0b2240", ns:"#fff", inn:"", bdg:"" };
+      if (clubKey === "ballester") {
+        k = !isGK
+          ? { t:"#cc141d", l:"#cc141d", r:"#cc141d", col:"#fff", cuf:"#a30f17", nc:"#fff", ns:"#7f0910", inn:`<line x1="33" y1="35" x2="42" y2="18" stroke="#a30e15" stroke-width="1.4"/><line x1="87" y1="35" x2="78" y2="18" stroke="#a30e15" stroke-width="1.4"/>`, bdg:`<polygon points="73,31 78,39 68,39" fill="#fff"/>` }
+          : { t:"#1f2937", l:"#1f2937", r:"#1f2937", col:"#cc141d", cuf:"#cc141d", nc:"#fff", ns:"#090d14", inn:`<rect x="32" y="42" width="3" height="60" fill="#cc141d"/><rect x="85" y="42" width="3" height="60" fill="#cc141d"/>`, bdg:`<polygon points="73,31 78,39 68,39" fill="#fff"/>` };
+      } else if (clubKey === "lujan") {
+        k = !isGK
+          ? { t:"#dc2626", l:"#1d4ed8", r:"#1d4ed8", col:"#1d4ed8", cuf:"#1e40af", nc:"#fff", ns:"#7f1d1d", inn:`<polygon points="42,18 33,37 37,39 46,20" fill="#1d4ed8"/><polygon points="78,18 87,37 83,39 74,20" fill="#1d4ed8"/><path d="M33 41Q41 58 39 103L32 103L32 41Z" fill="#fff"/><path d="M87 41Q79 58 81 103L88 103L88 41Z" fill="#fff"/><path d="M45 19Q39 30 33 40" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M75 19Q81 30 87 40" fill="none" stroke="#fff" stroke-width="2.8"/>`, bdg:`<circle cx="72" cy="36" r="4" fill="#fff" stroke="#1d4ed8" stroke-width="1.3"/>` }
+          : { t:"#f97316", l:"#f97316", r:"#f97316", col:"#0f172a", cuf:"#0f172a", nc:"#0f172a", ns:"#ffedd5", inn:`<rect x="32" y="42" width="3" height="60" fill="#0f172a"/><rect x="85" y="42" width="3" height="60" fill="#0f172a"/>`, bdg:`<circle cx="72" cy="36" r="4" fill="#fff" stroke="#0f172a" stroke-width="1.3"/>` };
+      } else if (clubKey === "argentinos") {
+        k = { t:isGK?"#1e293b":"#dc2626", l:isGK?"#1e293b":"#dc2626", r:isGK?"#1e293b":"#dc2626", col:"#fff", cuf:"#fff", nc:"#fff", ns:"#111827", inn:`<polygon points="74,19 86,19 45,103 33,103" fill="${isGK?'#dc2626':'#fff'}"/>`, bdg:"" };
+      } else if (clubKey === "sedalo") {
+        k = { t:isGK?"#111827":"#f8fafc", l:"#111827", r:"#111827", col:"#b91c1c", cuf:"#b91c1c", nc:isGK?"#fff":"#111827", ns:isGK?"#b91c1c":"#fff", inn:`<polygon points="32,19 54,19 32,42" fill="#111827"/><polygon points="88,19 66,19 88,42" fill="#111827"/><rect x="32" y="45" width="56" height="4" fill="#b91c1c"/>`, bdg:"" };
+      } else if (clubKey === "sanfer") {
+        k = { t:isGK?"#0284c7":"#0f294a", l:"#0f294a", r:"#0f294a", col:"#ea580c", cuf:"#0284c7", nc:"#fff", ns:"#061529", inn:`<path d="M32 95C45 62 64 38 88 22L88 48C68 62 52 80 42 103L32 103Z" fill="${isGK?'#0f294a':'#0284c7'}"/><path d="M44 103C56 80 72 62 88 50L88 60C74 72 61 87 52 103Z" fill="#ea580c"/>`, bdg:"" };
+      } else if (clubKey === "dorrego") {
+        k = { t:isGK?"#0f172a":"#1e40af", l:isGK?"#0f172a":"#1e40af", r:isGK?"#0f172a":"#1e40af", col:"#fff", cuf:"#38bdf8", nc:"#fff", ns:"#0e2263", inn:`<rect x="31" y="42" width="58" height="7" fill="#fff"/><rect x="31" y="49" width="58" height="3.5" fill="#38bdf8"/>`, bdg:"" };
+      } else if (clubKey === "ferro") {
+        k = { t:isGK?"#1e293b":"#15803d", l:isGK?"#1e293b":"#15803d", r:isGK?"#1e293b":"#15803d", col:"#fff", cuf:"#fff", nc:"#fff", ns:"#064e24", inn:"", bdg:"" };
+      } else if (clubKey === "quilmes") {
+        k = { t:isGK?"#172554":"#f8fafc", l:"#172554", r:"#172554", col:"#172554", cuf:"#172554", nc:isGK?"#fff":"#172554", ns:isGK?"#09112b":"#fff", inn:`<rect x="32" y="18" width="56" height="14" fill="#172554"/>`, bdg:"" };
+      } else if (clubKey === "sagab") {
+        k = { t:"#18181b", l:"#18181b", r:"#18181b", col:"#eab308", cuf:"#dc2626", nc:"#fff", ns:"#000", inn:`<rect x="31" y="42" width="58" height="5.5" fill="#dc2626"/><rect x="31" y="47.5" width="58" height="5.5" fill="#eab308"/>`, bdg:"" };
+      } else if (clubKey === "europa") {
+        k = { t:"#0f172a", l:"#0f172a", r:"#0f172a", col:"#d4af37", cuf:"#d4af37", nc:"#f7d97e", ns:"#020617", inn:`<line x1="31" y1="44" x2="89" y2="44" stroke="#d4af37" stroke-width="2.5"/>`, bdg:"" };
+      } else {
+        k = { t:isGK?"#0b2240":"#fff", l:isGK?"#0b2240":"#75aadb", r:isGK?"#0b2240":"#75aadb", col:"#d4af37", cuf:"#d4af37", nc:isGK?"#f7d97e":"#0b2240", ns:isGK?"#040d1a":"#fff", inn:isGK?`<rect x="31" y="44" width="58" height="6" fill="#75aadb"/>`:`<rect x="34" y="19" width="11" height="85" fill="#75aadb"/><rect x="54.5" y="19" width="11" height="85" fill="#75aadb"/><rect x="75" y="19" width="11" height="85" fill="#75aadb"/>`, bdg:"" };
+      }
+      const cL = isGK ? `<line x1="4" y1="75" x2="17" y2="79" stroke="${k.cuf}" stroke-width="3.4"/>` : `<line x1="13" y1="31" x2="21" y2="51" stroke="${k.cuf}" stroke-width="3.2"/>`;
+      const cR = isGK ? `<line x1="116" y1="75" x2="103" y2="79" stroke="${k.cuf}" stroke-width="3.4"/>` : `<line x1="107" y1="31" x2="99" y2="51" stroke="${k.cuf}" stroke-width="3.2"/>`;
+      return `<svg viewBox="0 0 120 112" width="${w}" height="${h}" class="np"><defs><clipPath id="${uid}"><path d="M42 18L33 35L33 101Q60 105 87 101L87 35L78 18Q60 29 42 18Z"/></clipPath></defs><path d="${sL}" fill="${k.l}" stroke="rgba(255,255,255,.2)" stroke-width="1"/><path d="${sR}" fill="${k.r}" stroke="rgba(255,255,255,.2)" stroke-width="1"/>${cL}${cR}<g clip-path="url(#${uid})"><rect x="28" y="15" width="64" height="94" fill="${k.t}"/>${k.inn}<rect x="28" y="15" width="11" height="94" fill="#000" opacity=".14"/><rect x="81" y="15" width="11" height="94" fill="#000" opacity=".15"/></g><path d="M42 18L33 35L33 101Q60 105 87 101L87 35L78 18" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.1"/><path d="M43 17L60 31L77 17" fill="none" stroke="${k.col}" stroke-width="4" stroke-linejoin="round"/>${k.bdg}<text x="60" y="85" text-anchor="middle" fill="${k.nc}" stroke="${k.ns}" stroke-width="1.6" paint-order="stroke" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="29">${num}</text></svg>`;
+    }
+
+    /* 3. LOS 86 JUGADORES EN RAW_PLAYERS */
+    const RAW_PLAYERS = `
+schulz|Matías Schulz|ARQ||93|elite|argentina|Leyenda Gladiadores|12
+maciel|Leonel Maciel|ARQ||91|elite|argentina|Los Gladiadores|40
+jbar|Juan Bar|ARQ||90|elite|europa|Atl. Valladolid / ARG|87
+forlino|Agustín Forlino|ARQ||86|oro|sedalo|S.E.D.A.L.O.|1
+perznianko|Alan Perznianko|ARQ||84|oro|argentinos|Argentinos Juniors|1
+sviera|Simón Viera|ARQ||83|oro|lujan|N.S. de Luján|88
+pinter|Andrés Pinter|ARQ||80|promesa|ballester|S.A.G. Villa Ballester|12
+giovagnola|Santiago Giovagnola|ARQ||80|promesa|argentina|Los Gladiadores|16
+ferrando|Enzo Ferrando|ARQ||79|promesa|dorrego|Dorrego Handball|1
+bobillo|Tomás Bobillo|ARQ||78|promesa|dorrego|Dorrego Handball|16
+trabella|Luciano Trabella|ARQ||77|promesa|argentinos|Argentinos Juniors|12
+hohl|Faustino Hohl|ARQ||76|promesa|ballester|S.A.G. Villa Ballester|86
+ffernandez|Federico Gastón Fernández|EI||94|elite|sanfer|San Fernando Handball|7
+lombardi|Francisco Lombardi|EI||91|elite|europa|BM Logroño / ARG|5
+pmartinez|Pedro Martínez Cami|EI|CE|90|elite|europa|Sporting CP / ARG|19
+salvano|Lucio Salvano|EI||85|oro|sedalo|S.E.D.A.L.O.|17
+benacedo|Ramiro Benacedo|EI||85|oro|argentina|Los Gladiadores|6
+nrodriguez|Nicolás Rodríguez|EI||85|oro|ballester|S.A.G. Villa Ballester|11
+fsoto|Francisco Soto R.|EI||84|oro|ballester|S.A.G. Villa Ballester|13
+fcolombo|Francisco Colombo|EI||83|oro|lujan|N.S. de Luján|24
+altenbach|Javier Altenbach|EI||79|promesa|ballester|S.A.G. Villa Ballester|9
+ftome|Francisco Tome|EI||77|promesa|ballester|S.A.G. Villa Ballester|23
+lrodriguez|Leonel Rodríguez|EI||76|promesa|ballester|S.A.G. Villa Ballester|10
+lsarmiento|Lucas Sarmiento|EI||75|promesa|ballester|S.A.G. Villa Ballester|22
+dsimonet|Diego Simonet|LI|CE|96|elite|ballester|S.A.G. Villa Ballester|6
+fischer|Guillermo Fischer|LI||90|elite|argentina|Los Gladiadores|24
+mdiaz|Matías Nahuel Díaz|LI||87|oro|sedalo|S.E.D.A.L.O.|10
+jgull|Juan Gull|LI||86|oro|quilmes|A.A.C.F. Quilmes / ARG|9
+souto|Julián Souto Cueto|LI||86|oro|ballester|S.A.G. Villa Ballester|19
+lmoyano|Lionel Moyano|LI||85|oro|sedalo|S.E.D.A.L.O.|8
+tpereyra|Tobías Pereyra Oyarzún|LI||85|oro|argentinos|Argentinos Juniors|14
+bentancourt|Mariano Martín Bentancourt|LI||84|oro|sanfer|San Fernando Handball|15
+idujaut|Ian Dujaut|LI||84|oro|argentinos|Argentinos Juniors|11
+albarello|Guido Albarello|LI||83|oro|lujan|N.S. de Luján|2
+sportelli|Lucas Sportelli Blejman|LI||80|promesa|argentinos|Argentinos Juniors|7
+egimenez|Ezequiel Giménez|LI||80|promesa|sanfer|San Fernando Handball|18
+canete|Tomás Cañete|LI||80|promesa|argentina|Los Gladiadores|17
+barrom|Bautista Arrom|LI|CE|79|promesa|dorrego|Dorrego Handball|5
+bguerrero|Bruno Guerrero|LI||76|promesa|ballester|S.A.G. Villa Ballester|5
+ssimonet|Sebastián Simonet|CE||92|elite|ballester|S.A.G. Villa Ballester|4
+obregon|Lucas Obregón|CE||91|elite|lujan|N.S. de Luján|11
+tojea|Tobías Ojea Cristino|CE||87|oro|sedalo|S.E.D.A.L.O.|9
+labartete|Ramiro Labartete|CE||85|oro|argentinos|Argentinos Juniors|10
+jpfernandez|Juan Pablo Fernández|CE||85|oro|sanfer|San Fernando Handball|19
+nbono|Nicolás Bono|CE||85|oro|argentina|Los Gladiadores|18
+sbarcelo|Santiago Barceló|CE||85|oro|argentina|Los Gladiadores|21
+btorossian|Bautista Torossian|CE||85|oro|sagab|SAG Lomas|10
+ladelfa|Nicolás La Delfa|CE||84|oro|lujan|N.S. de Luján|55
+mjung|Martín Jung|CE||84|oro|argentina|Los Gladiadores|14
+ssilva|Santiago Silva|CE||83|oro|dorrego|Dorrego Handball|10
+pipo_arrom|Martín "Pipo" Arrom|CE|LI|81|promesa|dorrego|Dorrego Handball|8
+ceccardi|Bautista Ceccardi|CE||79|promesa|europa|SSV Brixen / ARG|3
+gbono|Gonzalo Bono|CE||78|promesa|ballester|S.A.G. Villa Ballester|14
+egull|Eric Gull|LD||95|elite|quilmes|Leyenda Gladiadores|7
+fpizarro|Federico Pizarro|LD||93|elite|argentina|Leyenda Gladiadores|3
+vieyra|Federico Vieyra|LD||92|elite|argentina|Leyenda Gladiadores|8
+aizen|Lucas Aizen|LD||90|elite|argentina|Los Gladiadores|22
+mgimenez|Mateo Giménez|LD||87|oro|argentinos|Argentinos Juniors|9
+mheredia|Marcos Heredia Scagliotti|LD||84|oro|sedalo|S.E.D.A.L.O.|13
+pminguez|Pablo Mínguez|LD||84|oro|europa|BM Pozuelo / ARG|27
+jpares|Juan Pares|LD||84|oro|dorrego|Dorrego Handball|11
+werner|Leonardo Werner|LD||83|oro|ballester|S.A.G. Villa Ballester|2
+jinoto|Juan Ignacio Noto|LD||80|promesa|sanfer|San Fernando Handball|20
+slucci|Santino Lucci|LD||80|promesa|lujan|N.S. de Luján|13
+scovenna|Matías Scovenna|LD||79|promesa|ballester|S.A.G. Villa Ballester|10
+aravena|Joaquín Aravena|LD||77|promesa|ballester|S.A.G. Villa Ballester|44
+volpi_siu|Franco Volpi Siu|ED||99|especial|lujan|N.S. de Luján|7
+kogovsek|Andrés Kogovsek|ED||95|elite|ballester|S.A.G. Villa Ballester|7
+cangiani|Facundo Cangiani|ED||90|elite|europa|BM Torrelavega / ARG|25
+rmartinez|Ramiro Martínez|ED||87|oro|europa|BM Benidorm / ARG|20
+jsaco|Juan Saco|ED||86|oro|europa|BM Cisne / ARG|15
+ttorossian|Tobías Torossian|ED||85|oro|sagab|SAG Lomas|7
+gsilvestre|Gonzalo Nicolás Silvestre|ED||82|oro|sanfer|San Fernando Handball|11
+isilva|Ignacio Silva Fuentes|ED||80|promesa|ballester|S.A.G. Villa Ballester|27
+porlandi|Patricio Orlandi|ED||78|promesa|ballester|S.A.G. Villa Ballester|30
+jbus|Jeremías Bus|ED||78|promesa|ferro|Ferro Carril Oeste|14
+carou|Gonzalo Carou|PI||93|elite|argentina|Leyenda Gladiadores|15
+moscariello|Lucas Moscariello|PI||91|elite|europa|BM Benidorm / ARG|11
+mourino|Gastón Mouriño|PI||90|elite|argentina|Los Gladiadores|23
+mcanepa|Mariano Cánepa|PI||86|oro|ballester|S.A.G. Villa Ballester|8
+kurban|Kevin Santiago Urban|PI||85|oro|sanfer|San Fernando Handball|17
+tjeronimo|Tiago Jerónimo|PI||84|oro|quilmes|A.A.C.F. Quilmes|19
+slaborde|Santiago Laborde|PI||83|oro|sanfer|San Fernando Handball|22
+ffacio|Francisco Facio|PI||78|promesa|ballester|S.A.G. Villa Ballester|15
+jromero|Julián Romero|PI||77|promesa|ballester|S.A.G. Villa Ballester|26
+eromero|Ezequiel Romero|PI||76|promesa|ballester|S.A.G. Villa Ballester|32`.trim();
+
+    const PLAYERS = RAW_PLAYERS.split("\n").map(ln => {
+      const [id, name, pos, alt, ovs, tier, club, clubTxt, num] = ln.trim().split("|");
+      const ovr = parseInt(ovs, 10);
+      let s;
+      if (id === "volpi_siu") s = { ATA:99, DEF:96, PEN:99, VEL:99 };
+      else if (pos === "ARQ") s = { ATJ:Math.min(97, ovr + 1), REF:ovr, PEN:Math.min(96, ovr - 1 + ((id==="pinter"||id==="trabella")?5:0)), SAL:Math.max(72, ovr - 2) };
+      else if (pos === "EI" || pos === "ED") s = { ATA:Math.min(97, ovr + 1), DEF:Math.max(72, ovr - 5), PEN:ovr, VEL:Math.min(98, ovr + 2) };
+      else if (pos === "PI") s = { ATA:Math.min(96, ovr + 1), DEF:Math.min(97, ovr + ((id==="carou"||id==="mourino"||id==="mcanepa")?2:0)), PEN:Math.max(70, ovr - 6), VEL:Math.max(72, ovr - 5) };
+      else s = { ATA:Math.min(97, ovr + 1), DEF:Math.min(96, Math.max(73, ovr + ((id==="fischer"||id==="pmartinez")?4:-4))), PEN:Math.max(74, ovr - 1), VEL:ovr };
+      return { id, name, pos, alt:alt || null, ovr, tier, club, clubTxt, num, isIcon99:id === "volpi_siu", s };
+    });
+
+    /* 4. LAS 105 PREGUNTAS ÚNICAS EN RAW_QUESTIONS (35 E, 35 M, 35 H) */
+    const RAW_QUESTIONS = `
+E|¿Cuáles son las medidas reglamentarias exactas de una cancha oficial de handball?|40 m de largo por 20 m de ancho|36 m por 18 m|45 m por 22 m|28 m por 15 m|La pista oficial IHF mide 40x20 metros.
+E|¿Cuáles son las medidas internas reglamentarias de un arco de handball?|3 m de ancho por 2 m de alto|4 m por 2,20 m|3,50 m por 2 m|2,80 m por 1,90 m|El arco oficial mide 3 metros de ancho por 2 de alto.
+E|¿A qué distancia del arco se traza la línea continua del área exclusiva del arquero?|6 metros|7 metros|9 metros|4 metros|La línea continua de 6 metros delimita el área del arquero.
+E|¿Desde qué distancia reglamentaria se ejecuta un tiro penal en handball?|7 metros|9 metros|6 metros|11 metros|El penal se lanza desde la línea de 7 metros.
+E|¿Qué indica la línea punteada ubicada a 9 metros del arco?|La línea de golpe franco (tiro libre)|La zona de cambios|El límite del arquero|El punto penal|La línea discontinua de 9m marca la reanudación de golpes francos.
+E|¿Cuántos jugadores por equipo actúan simultáneamente en cancha sin sanciones?|7 jugadores (6 de campo y 1 arquero)|6 en total|5 en total|8 jugadores|Cada equipo alinea 6 jugadores de campo y 1 arquero.
+E|¿Cuál es el máximo de jugadores permitidos en planilla oficial IHF por partido?|16 jugadores|12 jugadores|18 jugadores|11 jugadores|Se permiten hasta 16 jugadores en planilla oficial.
+E|¿Cuántos pasos máximos puede dar un jugador con la pelota en la mano sin picarla?|3 pasos|2 pasos|4 pasos|5 pasos|Superar los 3 pasos sin drible es caminata.
+E|¿Cuántos segundos máximos puede sostener quieto el balón un jugador sin pasarlo ni picarlo?|3 segundos|5 segundos|8 segundos|24 segundos|El balón solo puede retenerse quieto hasta 3 segundos.
+E|¿Cuánto dura una exclusión temporal disciplinaria en handball?|2 minutos|5 minutos|1 minuto|3 minutos|La exclusión temporal deja al equipo con uno menos por 2 minutos.
+E|¿Cuántas exclusiones de 2 minutos acumuladas por un mismo jugador provocan tarjeta roja?|3 exclusiones|2 exclusiones|4 exclusiones|5 exclusiones|A la tercera exclusión corresponde descalificación con roja.
+E|¿Cuánto dura un partido oficial adulto sin tiempo suplementario?|60 minutos (2 tiempos de 30')|40 minutos (2x20')|50 minutos (2x25')|80 minutos (2x40')|Se juegan dos tiempos regulares de 30 minutos.
+E|¿Cómo se compone una prórroga oficial cuando un cruce eliminatorio termina empatado?|Dos tiempos de 5 minutos|Dos tiempos de 10 minutos|Un tiempo de 15 minutos|Gol de oro|El suplementario consta de 2 tiempos de 5 minutos.
+E|En ataque, ¿qué es un CRUCE?|El portador del balón cruza su carrera fijando marca para soltarle pase a un compañero|Dos suplentes cambian en el banco|El arquero patea un penal|Pedir tiempo muerto|El cruce arrastra al defensor propio para liberar al compañero que cruza por detrás.
+E|¿En qué se diferencia una PERMUTA de un cruce?|En la permuta dos atacantes intercambian puestos sin llevar ellos la pelota|La permuta solo la hace el arquero|La permuta vale 2 minutos|La permuta es un tiro de 7m|La permuta es el intercambio coordinado de puestos entre dos jugadores sin balón.
+E|¿Qué es una definición de FLY (aéreo)?|Saltar hacia el área de 6m, recibir el pase en el aire y lanzar antes de caer|Tirar desde mitad de cancha|Pasar de pique entre piernas|Defender en 6 metros|En el Fly el jugador captura y define suspendido en el aire sobre el área.
+E|¿Qué es un lanzamiento de ROSCA?|Aplicar giro de muñeca para que la pelota pique y doble hacia adentro del arco|Un tiro recto de 9 metros|Un saque largo del arquero|Un bloqueo defensivo|La rosca usa rotación de muñeca y resina para curvar el pique.
+E|¿Qué es definir de VASELINA frente al arquero?|Soltar un tiro suave y bombeado por encima de un arquero adelantado|Tirar rasante entre los pies|Pasar de faja al pivote|Lanzar desde 11 metros|La vaselina supera por arriba al arquero cuando sale a achicar a 4-5 metros.
+E|¿Cómo se paran los defensores en un sistema 6-0?|Los seis jugadores de campo forman una línea frente a los 6 metros|Cinco en 6m y uno en mitad de cancha|Tres en 6m y tres en 9m|Marca personal toda la pista|La 6-0 cierra una única barrera compacta sobre la línea del área.
+E|¿Qué caracteriza a una defensa 5-1?|Cinco defensores en 6m y un avanzado presionando en 8-9m al central rival|Cinco arqueros y un pivote|Jugar con uno menos|Cinco suplentes|El avanzado de la 5-1 incomoda la circulación de primera línea.
+E|¿Con qué parte del cuerpo tiene prohibido tocar el balón un jugador de campo?|Desde debajo de la rodilla hasta el pie|Con el hombro|Con una sola mano|Con el pecho|Tocar el balón debajo de la rodilla se sanciona con golpe franco.
+E|¿Para qué utilizan resina en las manos los jugadores de handball?|Para asegurar el agarre, control y efecto de muñeca sobre el balón|Para limpiar las zapatillas|Solo por estética|Solo la usa el arquero|La resina permite sujetar y fintar con una sola mano con firmeza.
+E|¿Cuál es el rol ofensivo principal del PIVOTE?|Ubicarse entre los defensores sobre 6 metros generando bloqueos y espacios|Quedarse en mitad de cancha|Sacar los laterales|Atajar penales|El pivote fija marcas y abre huecos en la línea de 6 metros.
+E|¿Puede el arquero usar los pies para atajar un lanzamiento?|Sí, únicamente defendiendo dentro de su propia área de 6 metros|No, nunca puede usar el pie|Sí, incluso en mitad de cancha|Solo en definición por penales|Dentro de sus 6 metros y en acción de parada puede usar todo el cuerpo.
+E|¿Cuál es el apodo oficial de la Selección Argentina masculina de handball?|Los Gladiadores|Los Pumas|Los Leones|Los Cóndores|La selección masculina argentina es conocida como Los Gladiadores.
+E|¿Con qué apodo animal se conoce históricamente a Dorrego Handball?|El Lobo|El Gallo|El Calamar|El Halcón|Dorrego Handball de Morón lleva el apodo de El Lobo.
+E|¿Con qué apodo clásico se identifica a A.A.C.F. Quilmes?|El Cervecero (o Club Alemán)|El Pincha|El Fortín|El Matador|La institución quilmeña es reconocida como El Cervecero / Alemán.
+E|¿Cuál es el apodo tradicional de Ferro Carril Oeste?|El Verdolaga|El Bicho|El Globo|El Taladro|Ferro Carril Oeste de Caballito es El Verdolaga.
+E|¿Cuál es el apodo histórico de Argentinos Juniors?|El Bicho de La Paternal|El Ciclón|La Academia|El Millonario|Argentinos Juniors es históricamente El Bicho de La Paternal.
+E|¿Qué federación organiza la Liga de Honor Oro y el Súper 8 metropolitano?|Fe.Me.Bal.|AFA|CAB|FeVA|La Federación Metropolitana de Balonmano rige los torneos de AMBA.
+E|¿Qué es hacer DOBLE DRIBLE en handball?|Picar la pelota, tomarla con la mano y volver a picarla antes de pasar o tirar|Dar dos pases seguidos|Tirar con las dos manos|Saltar dos veces en defensa|Una vez terminado el pique y sujetado el balón, no se puede volver a picar.
+E|¿Desde dónde se reanuda el juego inmediatamente después de convertirse un gol?|Desde el centro de la cancha (saque de centro)|Desde el área de 6 metros|Desde el córner|Desde la línea de 9 metros|Tras cada gol el equipo que lo recibió reanuda desde el punto central.
+E|¿Cuánto mide de largo la zona lateral de cambios para cada equipo desde la línea central?|4,5 metros hacia su propio lado|10 metros|Toda la banda|2 metros|Cada equipo debe entrar y salir dentro de sus 4,5 metros desde el centro.
+E|¿Qué ocurre si un atacante pisa la línea del área de 6 metros antes de soltar el tiro?|El gol no vale y se cobra saque de arco para la defensa|Es penal a favor del atacante|Vale igual|Se repite la jugada|Pisar la línea de 6m antes de desprenderse del balón invalida la acción ofensiva.
+E|¿Qué puestos ocupan las dos esquinas del ataque bien pegados a las bandas?|Los extremos (izquierdo y derecho)|Los dos pivotes|Los dos arqueros|Los centrales|Los extremos abren el ancho de los 20 metros desde ambas esquinas.
+M|¿En qué club argentino de Fe.Me.Bal. jugaron y se formaron tanto Juan Gull como su padre Eric Gull?|A.A.C.F. Quilmes|Ferro Carril Oeste|River Plate|Vélez Sarsfield|Padre e hijo surgieron de la histórica cantera de A.A.C.F. Quilmes.
+M|¿Con qué club metropolitano está identificado históricamente Rodolfo Jung como jugador y DT multicampeón?|Colegio Ward|S.E.D.A.L.O.|Estudiantes de La Plata|Bartolomé Mitre|Rodolfo Jung protagonizó una era dorada de títulos en Colegio Ward.
+M|¿Quién asumió como entrenador principal de Los Gladiadores tras los Juegos Olímpicos de París 2024?|Rodolfo Jung|Guillermo Milano|Eduardo Gallardo|Manuel Cadenas|Rodolfo Jung fue designado head coach de la Selección mayor tras París 2024.
+M|En táctica ofensiva, ¿qué es un DESDOBLAMIENTO?|Cuando un primera línea o extremo circula sin balón hacia 6m para actuar como segundo pivote|Jugar con dos arqueros|Tirar un penal con rebote|Defender con cuatro|El desdoblamiento transforma el ataque instalando un segundo pivote en 6 metros.
+M|¿Qué es un lanzamiento RECTIFICADO de un lateral?|Saltar e inclinar el tronco en el aire hacia el lado opuesto al brazo de tiro para esquivar el bloqueo|Tirar desde el suelo|Pasar con pique alto|Tirar con ambas manos|Rectificar en suspensión permite superar los brazos del bloqueador central.
+M|¿Qué ventaja aporta un lanzamiento DE CADERA en apoyos?|Oculta el armado detrás del defensor y sale rápido a media/baja altura sin saltar|Vale doble gol|Fuerza tarjeta roja|Solo vale desde 6m|Sorprende al defensor y al arquero antes de que levanten el bloqueo.
+M|Una vez levantada la mano arbitral de JUEGO PASIVO, ¿cuántos pases máximos tiene el ataque para lanzar?|Máximo 4 pases|Máximo 6 pases|Máximo 8 pases|Máximo 2 pases|El reglamento IHF otorga un máximo de 4 pases tras la advertencia de pasivo.
+M|¿Qué indica la línea corta trazada a 4 metros del arco?|El límite máximo de adelantamiento del arquero durante un penal de 7 metros|La zona de saque del pivote|La distancia de barrera|El cambio de arquero|En un penal de 7m el arquero no puede superar la línea de 4m antes del tiro.
+M|¿Qué significa la TARJETA AZUL mostrada por los árbitros tras una roja?|Que la descalificación incluye informe escrito al tribunal por falta muy grave|Exclusión de 4 minutos|Quita de un gol|Cambio obligatorio de arquero|La tarjeta azul notifica informe disciplinario con posible sanción de fechas.
+M|En nomenclatura defensiva, ¿cómo se cuentan los puestos '1', '2' y '3'?|Desde afuera hacia el centro: '1' defiende extremo, '2' lateral y '3' el centro|Por número de dorsal|Del arquero hacia adelante|Por orden de altura|Los puestos defensivos se numeran desde la esquina hacia el eje central (1, 2 y 3).
+M|¿Cómo se estructura una defensa abierta 3-2-1?|Tres defensores en 6m, dos adelantados en ~7,5m y un avanzado en 9m|Tres arqueros y tres pivotes|Seis en línea de gol|Marca personal toda la cancha|La 3-2-1 escalona tres líneas activas para cortar el circuito de pases.
+M|¿En qué consiste una defensa MIXTA 5+1?|Cinco defienden en zona sobre 6m y uno persigue en marca personal a la figura rival|Cinco mayores y un juvenil|Atacar sin arquero|Cinco cambios seguidos|La 5+1 aísla al principal armador o goleador rival del juego colectivo.
+M|Según reglamento oficial IHF, ¿cuántos minutos técnicos tiene un equipo por partido completo?|3 en total (máximo 2 por tiempo)|5 sin límite|1 solo en 60 minutos|4 por tiempo|Cada entrenador dispone de 3 Team Time-Outs por partido.
+M|Si un tiro pega en el ARQUERO y sale por detrás de la línea de fondo, ¿cómo se reanuda?|Saque de arco para el mismo arquero (no hay córner)|Córner para el ataque|Penal de 7 metros|Golpe franco en 9m|Si el último en tocarla antes de línea de fondo es el arquero, saca el arquero.
+M|En cambio, si el tiro rebota en el BLOQUEO DE UN DEFENSOR de campo y sale por línea final, ¿qué se cobra?|Saque de esquina (córner) para el ataque|Saque de arco|Penal de 7 metros|Bote neutral|El desvío de un defensor de campo por línea de fondo otorga córner ofensivo.
+M|¿Qué es el contraataque de SEGUNDA OLEADA?|Subir a toda velocidad con la primera línea cuando no hubo pase directo, atacando antes del repliegue rival|El segundo penal del partido|Cambiar los 6 jugadores|Lanzar desde 20 metros|Aprovecha la defensa rival aún desorganizada llegando en bloque rápido.
+M|¿Qué club se consagró campeón del Torneo Metropolitano Clausura 2026 de Liga de Honor Oro?|Nuestra Señora de Luján|Vélez Sarsfield|Ferro Carril Oeste|Colegio Ward|N.S. de Luján venció 22-21 a Dorrego y conquistó el Clausura 2026.
+M|¿Qué jugador ganó la primera edición masculina del Premio Diego Simonet en 2026?|Lucas Obregón (N.S. de Luján)|Ramiro Labartete|Tobías Ojea|Martín Jung|El central de Luján fue elegido MVP anual de la Liga de Honor Oro 2026.
+M|¿De qué club argentino surgieron los hermanos Diego, Sebastián y Pablo Simonet?|S.A.G. Villa Ballester|River Plate|Dorrego Handball|San Fernando Handball|Los tres hermanos Simonet nacieron deportivamente en S.A.G. Villa Ballester.
+M|¿Cuántos títulos del Súper 8 masculino suma S.A.G. Villa Ballester tras ganar en 2026?|6 títulos|3 títulos|2 títulos|9 títulos|Al ganar la edición 2026 alcanzó su sexta corona como máximo campeón del Súper 8.
+M|¿Qué medalla ganaron Los Gladiadores en los Juegos Suramericanos Santa Fe 2026?|Medalla de Oro|Medalla de Plata|Medalla de Bronce|Cuarto puesto|Argentina obtuvo la medalla de oro en Odesur Santa Fe 2026.
+M|¿Cuántos Juegos Olímpicos consecutivos disputaron Los Gladiadores entre Londres 2012 y París 2024?|4 Juegos Olímpicos|2 Juegos Olímpicos|3 Juegos Olímpicos|5 Juegos Olímpicos|Compitieron en Londres 2012, Río 2016, Tokio 2020 y París 2024.
+M|¿En qué Juegos Panamericanos lograron Los Gladiadores su primer oro y boleto olímpico?|Guadalajara 2011|Winnipeg 1999|Río 2007|Santo Domingo 2003|En Guadalajara 2011 vencieron a Brasil y clasificaron a Londres 2012.
+M|¿A qué municipio pertenecen tanto S.A.G. Villa Ballester como N.S. de Luján?|General San Martín|Lomas de Zamora|Vicente López|Lanús|Ambas instituciones históricas pertenecen a General San Martín.
+M|¿Qué significan las siglas finales 'L.O.' del club S.E.D.A.L.O.?|Lanús Oeste|Lomas Oeste|Luján Oeste|La Plata Oeste|Sociedad Educativa Deportiva Argentina Lanús Oeste.
+M|¿Dónde se encuentra el estadio propio 'La Casa del Handball Argentino'?|En el Parque Olímpico de Villa Soldati (CABA)|En Rosario|En Mar del Plata|En Córdoba|Está emplazado en el Parque Olímpico de la Juventud en CABA.
+M|¿Qué hermanos de SAG Lomas integraron Los Gladiadores campeones en Santa Fe 2026?|Bautista y Tobías Torossian|Martín y Bautista Arrom|Julián y Ezequiel Romero|Nicolás y Gonzalo Bono|Los hermanos Torossian representan a SAG Lomas y a la Selección.
+M|¿En qué club metropolitano juegan juntos los hermanos Federico y Juan Pablo Fernández?|San Fernando Handball|S.E.D.A.L.O.|Ferro Carril Oeste|Argentinos Juniors|Ambos referentes históricos integran el plantel de San Fernando Handball.
+M|¿Qué título continental de clubes conquistó San Fernando Handball en São Paulo 2023?|El Sur-Centro de Clubes (clasificando al Super Globe)|La Champions Europea|La Liga Sudamericana Sub-19|Los Juegos Odesur|San Fernando ganó el Sur-Centro de Clubes 2023 y jugó el Mundial de Clubes.
+M|Si un arquero ataja en sus 6m y lanza de arco a arco metiendo gol en la valla rival vacía, ¿es válido?|Sí, es gol directo totalmente válido del arquero|No, un arquero no puede anotar desde su área|Es saque lateral|Solo vale si la toca un compañero|El gol directo del arquero desde su propia área es reglamentariamente válido.
+M|¿Por qué es clave tener un jugador ZURDO natural en el extremo derecho y lateral derecho?|Porque su brazo de tiro queda abierto hacia el centro del arco con mucho mayor ángulo|Porque el reglamento lo exige|Porque sus goles de 9m valen doble|Porque no le cobran pasos|Un zurdo en banda derecha abre el ángulo hacia el centro del arco al saltar.
+M|¿Qué sanción recibe un equipo que realiza un MAL CAMBIO (entra antes de que salga el compañero)?|Exclusión de 2 minutos para el jugador infractor|Solo advertencia verbal|Tarjeta azul directa|Saque de arco|El mal cambio se castiga con 2 minutos de exclusión y posesión rival.
+M|¿En qué localidad del oeste bonaerense tiene su sede Dorrego Handball?|Morón|Avellaneda|Tigre|Berazategui|Dorrego Handball está radicado en el partido de Morón.
+M|¿En qué barrio porteño se ubica la sede histórica de Ferro Carril Oeste?|Caballito|Nuñez|Saavedra|Mataderos|El club verdolaga tiene su sede tradicional en Caballito (CABA).
+M|¿Qué es el 'SAQUE RÁPIDO DE CENTRO' tras recibir un gol?|Sacar del medio apenas los atacantes pisan su campo sin esperar que el rival termine de replegar|Sacar desde los 9 metros|Sacar con el pie|Cambiar de arquero|Acelera el ritmo castigando los cambios ataque-defensa lentos del rival.
+H|¿Con qué club ganó Diego Simonet la EHF Champions League 2018 siendo MVP del Final Four en Colonia?|Montpellier Handball|Paris Saint-Germain|FC Barcelona|THW Kiel|El Chino Simonet ganó la Champions 2018 con Montpellier y fue MVP en Colonia.
+H|¿Qué récord mundial histórico estableció Gonzalo Carou entre Francia 2001 y Egipto 2021?|Disputar 11 Campeonatos Mundiales adultos consecutivos|Anotar 95 goles en un Juego Olímpico|Jugar hasta los 52 años|Atajar 25 penales seguidos|Carou marcó el récord mundial inédito de 11 Mundiales consecutivos.
+H|¿A qué potencia venció Argentina 30-29 en Portugal 2003 logrando su primer triunfo mundialista ante un europeo?|A Croacia (que terminó campeona de ese Mundial)|A Alemania|A Islandia|A Noruega|Superó 30-29 en el debut a la Croacia de Balić, campeona de aquel Mundial.
+H|¿Cuál fue el histórico resultado de Los Gladiadores ante el local en el Mundial Suecia 2011 en Gotemburgo?|Victoria 27-22 frente a Suecia|Victoria 31-30 frente a Francia|Empate 25-25 con España|Victoria 28-27 a Rusia|Argentina derrotó con autoridad 27-22 a la anfitriona Suecia en 2011.
+H|¿Contra qué potencia europea empató Argentina 24-24 en el debut del Mundial Catar 2015?|Dinamarca|Francia|Polonia|Hungría|Igualó 24-24 sobre la hora frente a la Dinamarca de Mikkel Hansen.
+H|¿En qué año se fundó la Confederación Argentina de Handball (originalmente Federación Argentina de Balón)?|1921|1949|1964|1975|Fundada el 15 de octubre de 1921, es una de las más antiguas del mundo.
+H|¿En qué año se fundó oficialmente la Federación Metropolitana de Balonmano (Fe.Me.Bal.)?|1975|1990|1958|1984|Fe.Me.Bal. fue creada en 1975 para regir el balonmano metropolitano.
+H|Además de Colegio Ward y las selecciones argentinas, ¿a qué equipo universitario dirigió Rodolfo Jung en Liga de Honor?|UNLu (Universidad Nacional de Luján)|UBA Handball|UTN Haedo|UNLP|Rodolfo Jung también estuvo al frente de UNLu en Liga de Honor.
+H|¿Con qué marcador venció S.A.G. Villa Ballester a Dorrego en la final del Súper 8 2026 tras igualar 26-26?|32-29 en tiempo suplementario|28-27 en 60 minutos|34-33 por penales|30-25 en 60 minutos|Ballester se impuso 32-29 en la prórroga en La Casa del Handball.
+H|¿Quién convirtió el empate 26-26 a falta de 12 segundos para Ballester en la final del Súper 8 2026 ante Dorrego?|Gonzalo Bono|Faustino Hohl|Ezequiel Romero|Bruno Guerrero|Gonzalo Bono empató a 12 segundos del final llevando la definición al alargue.
+H|¿Cuántos títulos del Nacional de Clubes Adulto 'A' alcanzó Ballester en Córdoba 2026 superando a River Plate?|12 títulos nacionales|10 títulos nacionales|8 títulos nacionales|15 títulos nacionales|Llegó a 12 Nacionales Adulto A quedando líder histórico por encima de los 11 de River.
+H|¿Con qué marcador venció N.S. de Luján a Dorrego en la final del Clausura 2026 cortando 21 años sin títulos?|22-21|27-23|30-28|25-20|Luján ganó 22-21 una final cerrada y volvió a coronarse en Liga de Honor Oro.
+H|¿Cuántos goles totales sumó Lucas Obregón en la temporada 2026 para ganar el Premio Diego Simonet?|211 goles|174 goles|246 goles|160 goles|Acumuló 211 tantos oficiales entre Súper 8, Apertura y Clausura 2026.
+H|¿Quiénes integraron la cuaterna finalista nominada al Premio Diego Simonet masculino 2026?|Lucas Obregón, Agustín Forlino, Santiago Silva y Fausto Vázquez|Diego Simonet, Eric Gull, Kogovsek y Carou|Schulz, Maciel, Bar y Viera|Mateo Giménez, Ojea, Urban y Jerónimo|Esos cuatro jugadores protagonizaron la votación final de 2026.
+H|¿Cuál es la mejor ubicación histórica de Los Gladiadores en un Mundial adulto masculino?|11.° puesto en Egipto 2021|12.° puesto en Catar 2015|9.° puesto en Suecia 2011|14.° puesto en España 2013|En Egipto 2021 lograron 4 triunfos en 6 partidos finalizando en el 11.° puesto.
+H|¿Cuántos partidos internacionales y goles registró Andrés Kogovsek en la Selección Argentina?|222 partidos y 470 goles|180 partidos y 340 goles|255 partidos y 515 goles|150 partidos y 290 goles|Kogovsek firmó una trayectoria legendaria de 222 PJ y 470 goles.
+H|¿Cuántos goles anotó Federico Vieyra en el Mundial Junior Egipto 2009 donde integró el equipo ideal?|54 goles|37 goles|68 goles|42 goles|Vieyra marcó 54 tantos y fue elegido mejor lateral derecho del torneo.
+H|¿Cuántas atajadas registró Leonel Maciel en el Mundial Junior Egipto 2009 quedando a 1 del líder?|121 atajadas|89 atajadas|144 atajadas|97 atajadas|Maciel sumó 121 paradas fundamentales para aquel 6.° puesto mundialista.
+H|¿A qué jugador de S.E.D.A.L.O. le atajó Andrés Pinter el penal decisivo en el 33-32 de semis del Súper 8 2026?|A Matías Díaz|A Agustín Forlino|A Lionel Moyano|A Marcos Heredia|Pinter detuvo el penal definitorio de Matías Díaz clasificando a Ballester.
+H|¿Cuál fue el resultado exacto de la mayor goleada histórica de Los Gladiadores ante Bolivia en Maringá 2020?|82-7|65-11|74-9|58-6|El 82-7 en el Sur-Centro 2020 es la máxima diferencia histórica albiceleste.
+H|¿Cuál fue el rival y marcador del primer partido internacional oficial de Argentina en 1923?|Derrota 3-7 ante Uruguay|Triunfo 8-5 ante Chile|Empate 4-4 con Brasil|Victoria 10-6 a Paraguay|El 8 de julio de 1923 Argentina cayó 3-7 frente a Uruguay en Buenos Aires.
+H|¿Tras cuántos años volvió Diego Simonet a vestir oficialmente la camiseta de Villa Ballester en 2026?|18 años|12 años|15 años|22 años|Volvió después de 18 años para consagrarse campeón del Nacional de Clubes 2026.
+H|¿Quién fue el director técnico de N.S. de Luján campeón del Torneo Clausura 2026?|Cristian Campos|Gastón González Arias|Guillermo Milano|Fernando García|Cristian Campos condujo a Luján al título metropolitano Clausura 2026.
+H|¿Quién fue el entrenador principal de S.A.G. Villa Ballester campeón del Súper 8 y Nacional 2026?|Gastón González Arias|Cristian Campos|Eduardo Gallardo|Manolo Cadenas|Gastón González Arias lideró a Villa Ballester en sus conquistas de 2026.
+H|Según la regla IHF de ÚLTIMOS 30 SEGUNDOS, ¿qué se sanciona si un defensor sabotea el saque rival evitando gol?|Tarjeta roja/azul directa y penal de 7 metros automático|Solo golpe franco en 9m|Exclusión de 2 minutos sin penal|Se repite el saque|Impedir el saque en los 30 segundos finales otorga descalificación y 7 metros.
+H|¿Quién fue el máximo goleador de Los Gladiadores en los Juegos Olímpicos de Río 2016 con 23 tantos?|Federico Fernández|Pablo Portela|Agustín Vidal|Leonardo Querín|Federico Fernández lideró el goleo argentino en Río 2016 con 23 conquistas.
+H|¿Quién fue el máximo artillero argentino tanto en el Mundial Catar 2015 (37) como en Egipto 2021 (32)?|Federico Pizarro|Pablo Vainstein|Santiago Baronetto|Nicolás Bonanno|Federico Pizarro encabezó el goleo nacional en ambos Mundiales.
+H|¿En qué año organizó Argentina el Mundial Junior Masculino inaugurando el estadio de Villa Ballester?|1995|2003|1987|2011|El Mundial Junior 1995 estrenó el Estadio Mundialista de Villa Ballester.
+H|¿En qué Mundial Juvenil alcanzó Argentina por primera vez en la historia las semifinales (4.° puesto)?|Baréin 2007|Islandia 2011|Japón 2005|Rusia 2015|La camada juvenil argentina llegó a semifinales por primera vez en Baréin 2007.
+H|Según el reglamento IHF, ¿cuántos minutos técnicos máximos puede pedir un equipo en los últimos 5 minutos?|Máximo 1 minuto técnico en los últimos 5 minutos|Hasta 2 seguidos en el minuto 59|Ninguno tras el minuto 50|Hasta 3 si le quedan|Solo se permite pedir un máximo de 1 Team Time-Out en los 5 minutos finales.
+H|¿Con qué club español conquistó Eric Gull la Recopa de Europa 2004-05 antes de pasar al FC Barcelona?|BM Valladolid|Ademar León|Bidasoa Irún|BM Ciudad Real|Eric Gull brilló y fue campeón europeo con el BM Valladolid antes de jugar en Barcelona.
+H|¿En qué club de la Liga ASOBAL desarrolló Gonzalo Carou su histórica etapa de más de una década como capitán defensivo?|Ademar León|BM Granollers|BM Cangas|Anaitasuna|Gonzalo Carou es un símbolo histórico del Ademar León de España.
+H|¿Con qué marcador ganaron Los Gladiadores la final panamericana de Lima 2019 ante Chile para ir a Tokio 2020?|31-27|26-25|35-22|28-26|Argentina venció 31-27 a Chile en Lima 2019 ganando el oro y el pasaje olímpico.
+H|¿A qué rival derrotó Argentina 33-25 en la final de los Juegos Panamericanos Santiago 2023 rumbo a París 2024?|A Brasil|A Chile|A Estados Unidos|A Uruguay|Los Gladiadores superaron con claridad 33-25 a Brasil en Viña del Mar.
+H|Según la regla IHF de 2022 por PELOTAZO EN LA CARA al arquero desde tiro franco sin desvío, ¿qué se sanciona?|Exclusión de 2 minutos para el lanzador|Tarjeta amarilla al arquero|Se anula el partido|Córner ofensivo|Impactar directamente el rostro descubierto del arquero en tiro abierto o 7m vale 2 minutos.`.trim();
+
+    const QDB = { E:[], M:[], H:[] };
+    RAW_QUESTIONS.split("\n").forEach((ln, i) => {
+      const [lv, q, a1, a2, a3, a4, exp] = ln.trim().split("|");
+      if (QDB[lv]) QDB[lv].push({ id:lv + i, lv, q, opts:[a1, a2, a3, a4], exp });
+    });
+    const TOTAL_Q = QDB.E.length + QDB.M.length + QDB.H.length;
+
+    const SEEN_K = "ha26_seen_105", BEST_K = "ha26_best_105";
+    const seen = new Set();
+    try { JSON.parse(sGet(SEEN_K) || "[]").forEach(x => seen.add(x)); } catch (e) {}
+    const syncDeck = () => { document.getElementById("deck-txt").textContent = `MAZO DE TRIVIA: ${seen.size} / ${TOTAL_Q} VISTAS`; };
+    const saveDeck = () => { sSet(SEEN_K, JSON.stringify([...seen])); syncDeck(); };
+
+    const shuf = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+    function drawQ(lv) {
+      let pool = QDB[lv].filter(x => !seen.has(x.id));
+      if (!pool.length) { QDB[lv].forEach(x => seen.delete(x.id)); pool = QDB[lv].slice(); }
+      const it = pool[Math.floor(Math.random() * pool.length)];
+      seen.add(it.id); saveDeck();
+      return { id:it.id, lv, q:it.q, opts:shuf(it.opts.map((t, i) => ({ t, ok:i === 0 }))), exp:it.exp };
+    }
+
+    /* 5. CARTAS ULTIMATE TEAM */
+    function cardHTML(p, opts = {}) {
+      const act = opts.action || "";
+      const posTxt = opts.slot || (p.alt ? `${p.pos}/${p.alt}` : p.pos);
+      const tm = TIERS[p.tier] || TIERS.promesa;
+      const stRows = Object.entries(p.s).map(([k, v]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:1px 4px;"><span class="fc" style="font-size:.72rem;font-weight:700;opacity:.82;">${k}</span><span class="fc tabn" style="font-size:.95rem;font-weight:900;${p.isIcon99?'color:#f7d97e;':''}">${v}</span></div>`).join("");
+      const inner = `<div class="ut-sh ${tm.css} np">
+        ${p.isIcon99 ? '<div class="shim"></div>' : ''}
+        <svg viewBox="0 0 202 296" class="np" style="position:absolute;inset:0;width:100%;height:100%;z-index:5;"><polygon points="27,7 74,7 101,2 128,7 175,7 196,29 196,83 190,98 196,113 196,233 101,291 6,233 6,113 12,98 6,83 6,29" fill="none" stroke="${tm.st}" stroke-width="${p.isIcon99?'2.4':'1.6'}" opacity=".9"/></svg>
+        <div style="position:relative;z-index:6;display:flex;justify-content:flex-end;"><span class="fc" style="font-size:.63rem;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:3px;text-transform:uppercase;${p.isIcon99?'background:#1b132b;color:#f7d97e;border:1px solid #f7d97e;':p.tier==='elite'?'background:rgba(33,21,2,.15);color:#211502;border:1px solid rgba(33,21,2,.28);':'background:rgba(0,0,0,.32);color:#fff;border:1px solid rgba(255,255,255,.18);'}">${tm.tag}</span></div>
+        <div style="position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;margin-top:-4px;">
+          <div style="display:flex;flex-direction:column;align-items:center;padding-left:4px;">
+            <span class="fc tabn" style="font-size:2.3rem;font-weight:900;line-height:.88;${p.isIcon99?'color:#f7d97e;':''}">${p.ovr}</span>
+            <span class="fc" style="font-size:.82rem;font-weight:800;text-transform:uppercase;margin-top:2px;">${posTxt}</span>
+            <div style="margin-top:4px;">${crestSVG(p.club, 22, 26)}</div>
+          </div>
+          <div>${jerseySVG(p.club, p.num, p.pos === "ARQ", 102, 96)}</div>
+        </div>
+        <div style="position:relative;z-index:6;">
+          <div style="text-align:center;padding:3px 5px;border-top:1px solid rgba(255,255,255,.24);border-bottom:1px solid rgba(255,255,255,.24);background:${p.tier==='elite'?'rgba(33,21,2,.1)':'rgba(0,0,0,.28)'};">
+            <div class="fc" style="font-size:.94rem;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+          </div>
+          <div class="fc" style="text-align:center;font-size:.71rem;font-weight:700;text-transform:uppercase;opacity:.86;padding:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.clubTxt}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px 8px;padding-top:3px;border-top:1px solid ${p.tier==='elite'?'rgba(33,21,2,.22)':'rgba(255,255,255,.2)'};">${stRows}</div>
+        </div>
+      </div>`;
+      return act ? `<button type="button" class="utb" data-action="${act}" data-pid="${p.id}">${inner}</button>` : `<div class="utd">${inner}</div>`;
+    }
+
+    /* 6. ESTADO Y PANTALLAS */
+    const S = {
+      tab:"play", scr:"home", club:"ballester", mode:"super8", diff:"competitivo",
+      dIdx:0, dStage:0, squad:{}, picked:new Set(), curQ:null, qLock:false, curTier:"promesa",
+      rIdx:0, bracket:null, champ:false, out:false,
+      legIdx:0, legRes:[null,null,null,null,null], rfOpen:false, rfQ:null, rfLock:false,
+      match:null, timer:null, fast:false, tacFn:{},
+      sk:{ cur:0, lives:3, best:parseInt(sGet(BEST_K)||"0",10)||0, q:null, lock:false },
+      catPos:"TODOS"
+    };
+    const squadOvr = () => { const v = Object.values(S.squad); return v.length ? Math.round(v.reduce((a, p) => a + p.ovr, 0) / v.length) : 0; };
+    const elig = (p, c) => (p.pos === c || p.alt === c) && !S.picked.has(p.id);
+
+    function setTab(t) {
+      S.tab = t;
+      if (t !== "play" && S.match && !S.match.paused && S.match.phase !== "done") {
+        S.match.paused = true; document.getElementById("btn-mpause").textContent = "REANUDAR RELOJ";
+      }
+      ["play","streak","catalog"].forEach(k => {
+        document.getElementById("view-" + k).classList.toggle("hidden", k !== t);
+        document.getElementById("tab-" + k).classList.toggle("active", k === t);
+      });
+      document.getElementById("stepper-bar").classList.toggle("hidden", t !== "play");
+      if (t === "catalog") renderCatalog();
+      if (t === "streak" && !S.sk.q) startStreak();
+    }
+
+    function setScreen(sc) {
+      S.scr = sc; setTab("play");
+      const seq = ["home","draft","s8","match"];
+      seq.forEach((k, i) => {
+        document.getElementById("scr-" + k).classList.toggle("hidden", k !== sc);
+        const st = document.getElementById("st-" + k);
+        st.classList.remove("active","done");
+        if (k === sc) st.classList.add("active");
+        else if (seq.indexOf(sc) > i) st.classList.add("done");
+      });
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function renderHome() {
+      document.getElementById("volpi-preview").innerHTML = cardHTML(PLAYERS.find(p => p.id === "volpi_siu"));
+      const keys = ["ballester","lujan","dorrego","sedalo","argentinos","sanfer","ferro","quilmes"];
+      document.getElementById("home-clubs").innerHTML = keys.map(ck => {
+        const c = CLUBS[ck], sel = ck === S.club;
+        return `<button type="button" class="ccard ${sel?'sel':''}" data-action="set-club" data-ck="${ck}">
+          <div class="np" style="display:flex;align-items:center;gap:9px;min-width:0;">
+            ${crestSVG(ck, 27, 31)}
+            <div style="min-width:0;">
+              <div class="fc" style="font-size:.71rem;font-weight:800;color:${sel?'var(--gold-hi)':'var(--muted)'};text-transform:uppercase;">${c.short} · MEDIA ${clubOvr(ck)}</div>
+              <div class="fc" style="font-size:1rem;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div>
+              <div style="font-size:.67rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.sub}</div>
+            </div>
+          </div>
+          <div class="np" style="flex-shrink:0;">${jerseySVG(ck, ck==="lujan"?"13":"7", false, 40, 38)}</div>
+        </button>`;
+      }).join("");
+    }
+
+    /* 7. DRAFT */
+    function startDraft() {
+      S.dIdx = 0; S.squad = {}; S.picked = new Set();
+      document.getElementById("dr-club").innerHTML = `${crestSVG(S.club, 18, 20)} <span class="fc" style="text-transform:uppercase;">${CLUBS[S.club].name}</span>`;
+      setScreen("draft"); loadDraftPos();
+    }
+
+    function quickDraft() {
+      S.squad = {}; S.picked = new Set();
+      POS.forEach(pos => {
+        const r = Math.random(), tier = r < 0.35 ? "elite" : (r < 0.8 ? "oro" : "promesa");
+        let pool = PLAYERS.filter(p => elig(p, pos.code) && p.tier === tier);
+        if (!pool.length) pool = PLAYERS.filter(p => elig(p, pos.code) && !p.isIcon99);
+        const pk = pool[Math.floor(Math.random() * pool.length)];
+        S.squad[pos.code] = pk; S.picked.add(pk.id);
+      });
+      initTourney();
+    }
+
+    function renderCourt() {
+      document.getElementById("court-nodes").innerHTML = POS.map((pos, i) => {
+        const p = S.squad[pos.code], cur = i === S.dIdx;
+        if (p) return `<div class="cnode f" style="left:${pos.x};top:${pos.y};"><div class="fc" style="display:flex;justify-content:space-between;font-size:.67rem;font-weight:900;"><span style="color:var(--celeste);">${pos.code}</span><span class="tabn" style="color:var(--gold-hi);">${p.ovr}</span></div><div class="fc" style="font-size:.74rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;">${p.name}</div></div>`;
+        return `<div class="cnode ${cur?'c':''}" style="left:${pos.x};top:${pos.y};"><div class="fc" style="font-size:.71rem;font-weight:900;color:${cur?'var(--gold-hi)':'var(--muted)'};">${pos.code}</div><div class="fc" style="font-size:.67rem;color:${cur?'#fff':'#64748b'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;">${cur?'Eligiendo':pos.label}</div></div>`;
+      }).join("");
+      const ov = squadOvr();
+      document.getElementById("dr-ovr").textContent = ov ? `MEDIA: ${ov}` : "MEDIA: --";
+    }
+
+    function loadDraftPos() {
+      S.dStage = 0;
+      const pos = POS[S.dIdx];
+      document.getElementById("dr-kicker").textContent = `PUESTO ${S.dIdx + 1} DE 7 · FORMACIÓN REGLAMENTARIA`;
+      document.getElementById("dr-title").textContent = `${pos.label.toUpperCase()} (${pos.code})`;
+      document.getElementById("dr-qbox").classList.remove("hidden");
+      document.getElementById("dr-pickbox").classList.add("hidden");
+      renderCourt(); renderDraftQ();
+    }
+
+    function renderDraftQ() {
+      S.qLock = false;
+      const pos = POS[S.dIdx], isED = pos.code === "ED";
+      const lad = [{ i:0, t:"1 · Muy Difícil", r:isED?"Élite + GOAT 99":"Élite (90-96)" }, { i:1, t:"2 · Media", r:"Titular Oro (82-89)" }, { i:2, t:"3 · Fácil", r:"Promesa (75-81)" }];
+      document.getElementById("dr-ladder").innerHTML = lad.map(l => {
+        const a = l.i === S.dStage, p = l.i < S.dStage;
+        return `<div style="padding:6px 8px;border-radius:7px;min-width:0;border:1px solid ${a?'var(--gold)':p?'#4c1d26':'#1d2c46'};background:${a?'#241d0c':p?'#1b1015':'#0b121e'};opacity:${p?.55:1};"><div class="fc" style="font-size:.69rem;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.t}</div><div class="fc" style="font-size:.8rem;font-weight:900;color:${a?'var(--gold-hi)':'var(--muted)'};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.r}</div></div>`;
+      }).join("");
+
+      const lvs = ["H","M","E"], bdg = document.getElementById("dr-qbadge");
+      const stys = [
+        ["Muy Difícil · Premio: Élite", "#3b151e", "#fecdd3", "#882639"],
+        ["Media · Premio: Titular de Oro", "#162844", "#bae6fd", "#2b4f85"],
+        ["Fácil · Premio: Promesa de Liga", "#112e22", "#a7f3d0", "#235e45"]
+      ][S.dStage];
+      bdg.textContent = stys[0];
+      bdg.style.cssText = `font-size:.73rem;font-weight:900;padding:3px 8px;border-radius:4px;text-transform:uppercase;background:${stys[1]};color:${stys[2]};border:1px solid ${stys[3]};`;
+      document.getElementById("dr-volpi-tag").classList.toggle("hidden", !(isED && S.dStage === 0));
+
+      const q = drawQ(lvs[S.dStage]);
+      S.curQ = q;
+      document.getElementById("dr-qtext").textContent = q.q;
+      document.getElementById("dr-qfb").classList.add("hidden");
+      document.getElementById("dr-qnext").innerHTML = "";
+      document.getElementById("dr-qopts").innerHTML = q.opts.map((o, i) => `<button type="button" class="obtn" data-action="ans-draft" data-i="${i}"><span class="fc tabn np" style="width:22px;height:22px;border-radius:4px;background:#080d16;border:1px solid #344d75;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">${i + 1}</span><span class="np">${o.t}</span></button>`).join("");
+    }
+
+    function answerDraft(idx) {
+      if (S.qLock) return;
+      S.qLock = true;
+      const q = S.curQ, btns = document.querySelectorAll("#dr-qopts .obtn");
+      btns.forEach(b => { b.disabled = true; });
+      btns[q.opts.findIndex(o => o.ok)].classList.add("ok");
+      const fb = document.getElementById("dr-qfb"), nx = document.getElementById("dr-qnext"), pos = POS[S.dIdx];
+      fb.classList.remove("hidden");
+
+      if (q.opts[idx].ok) {
+        S.curTier = ["elite","oro","promesa"][S.dStage];
+        sfx(pos.code === "ED" && S.curTier === "elite" ? "goat" : "ok");
+        fb.style.cssText = "margin-top:10px;padding:10px;border-radius:8px;font-size:.85rem;background:#0e291f;border:1px solid #2b6e53;color:#d1fae5;";
+        fb.innerHTML = `<strong style="color:#6ee7b7;">CORRECTO:</strong> ${q.exp}`;
+        nx.innerHTML = `<button type="button" class="btn btn-gold" data-action="open-picks">${(pos.code==="ED"&&S.curTier==="elite")?"VER CARTAS ÉLITE + FRANCO VOLPI SIU 99":`ELEGIR CARTA (${TIERS[S.curTier].tag})`}</button>`;
+      } else {
+        sfx("bad"); btns[idx].classList.add("bad");
+        if (S.dStage < 2) {
+          fb.style.cssText = "margin-top:10px;padding:10px;border-radius:8px;font-size:.85rem;background:#291218;border:1px solid #752736;color:#ffe4e6;";
+          fb.innerHTML = `<strong style="color:#fda4af;">INCORRECTO:</strong> ${q.exp}<br><span style="color:var(--gold-hi);font-weight:700;">Siguiente intento por rango ${S.dStage===0?"Titular de Oro":"Promesa de Liga"}.</span>`;
+          nx.innerHTML = `<button type="button" class="btn" data-action="next-dstage">SIGUIENTE PREGUNTA</button>`;
+        } else {
+          fb.style.cssText = "margin-top:10px;padding:10px;border-radius:8px;font-size:.85rem;background:#1e1a10;border:1px solid #614d1f;color:#e2e8f0;";
+          fb.innerHTML = `<strong style="color:var(--gold);">INTENTOS AGOTADOS:</strong> ${q.exp} Se asigna un jugador Promesa de Liga al azar.`;
+          nx.innerHTML = `<button type="button" class="btn" data-action="auto-promesa">ASIGNAR PROMESA</button>`;
+        }
+      }
+    }
+
+    function openPicks() {
+      const pos = POS[S.dIdx], tier = S.curTier;
+      let picks = [];
+      if (pos.code === "ED" && tier === "elite") {
+        picks = [PLAYERS.find(p => p.id === "volpi_siu"), ...shuf(PLAYERS.filter(p => elig(p, "ED") && p.tier === "elite")).slice(0, 2)];
+      } else {
+        let pool = shuf(PLAYERS.filter(p => elig(p, pos.code) && p.tier === tier));
+        ["oro","promesa","elite"].forEach(fb => { if (pool.length < 3) pool = pool.concat(shuf(PLAYERS.filter(p => elig(p, pos.code) && p.tier === fb && !pool.includes(p)))); });
+        picks = pool.slice(0, 3);
+      }
+      document.getElementById("dr-qbox").classList.add("hidden");
+      document.getElementById("dr-pickbox").classList.remove("hidden");
+      document.getElementById("dr-picktitle").textContent = `ELEGÍ TU ${pos.label.toUpperCase()}`;
+      document.getElementById("dr-pickcards").innerHTML = picks.map(p => cardHTML(p, { action:"pick-card", slot:pos.code })).join("");
+    }
+
+    function confirmPick(p) {
+      const pos = POS[S.dIdx];
+      S.squad[pos.code] = p; S.picked.add(p.id);
+      sfx(p.isIcon99 ? "goat" : "tap");
+      S.dIdx++;
+      if (S.dIdx < POS.length) loadDraftPos(); else initTourney();
+    }
+
+    /* 8. TORNEO: SÚPER 8 Y COPA LEYENDAS */
+    function initTourney() {
+      S.champ = false; S.out = false; S.rfOpen = false;
+      if (S.mode === "super8") {
+        S.rIdx = 0;
+        S.bracket = {
+          qf:S8_SEEDS.map(([a, b]) => ({ a, b, sa:null, sb:null, w:null, note:"" })),
+          sf:[{ a:null, b:null, sa:null, sb:null, w:null, note:"" }, { a:null, b:null, sa:null, sb:null, w:null, note:"" }],
+          f:[{ a:null, b:null, sa:null, sb:null, w:null, note:"" }]
+        };
+      } else { S.legIdx = 0; S.legRes = [null,null,null,null,null]; }
+      setScreen("s8"); renderHub();
+    }
+
+    function renderHub() {
+      const uc = CLUBS[S.club], uOvr = squadOvr(), dTxt = S.diff === "implacable" ? "Élite Implacable" : "Liga de Honor";
+      document.getElementById("hub-cards").innerHTML = POS.map(pos => cardHTML(S.squad[pos.code], { slot:pos.code })).join("");
+      const brEl = document.getElementById("hub-bracket"), ldEl = document.getElementById("hub-ladder"), rfEl = document.getElementById("hub-reinforce"), bnEl = document.getElementById("hub-banner"), playB = document.getElementById("btn-hub-play"), modeB = document.getElementById("btn-hub-mode");
+
+      if (S.mode === "super8") {
+        brEl.classList.remove("hidden"); ldEl.classList.add("hidden"); rfEl.classList.add("hidden");
+        document.getElementById("hub-kicker").textContent = "PARQUE OLÍMPICO VILLA SOLDATI";
+        document.getElementById("hub-title").textContent = "SÚPER 8 OFICIAL 2026";
+        document.getElementById("hub-sub").textContent = `${uc.name} (Media Tu 7: ${uOvr}) · Exigencia: ${dTxt}`;
+        modeB.textContent = "Ir a Copa Leyendas";
+        const rN = ["CUARTOS DE FINAL","SEMIFINAL","GRAN FINAL"];
+        if (S.champ) {
+          playB.classList.add("hidden"); bnEl.classList.remove("hidden");
+          bnEl.style.cssText = "padding:14px;border-radius:10px;margin-bottom:13px;background:#211a0a;border:2px solid var(--gold);";
+          bnEl.innerHTML = `<h3 class="fc" style="font-size:1.5rem;font-weight:900;color:var(--gold-hi);text-transform:uppercase;">CAMPEÓN DEL SÚPER 8 OFICIAL 2026</h3><p style="font-size:.84rem;margin:4px 0 10px;">${uc.name} levantó el trofeo con Media ${uOvr}.</p><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="btn btn-cel" data-action="switch-hub-mode">Jugar Copa Leyendas</button><button type="button" class="btn btn-gold" data-action="go-home">Nuevo Draft</button></div>`;
+        } else if (S.out) {
+          playB.classList.add("hidden"); bnEl.classList.remove("hidden");
+          bnEl.style.cssText = "padding:14px;border-radius:10px;margin-bottom:13px;background:#291218;border:1.5px solid #882639;";
+          bnEl.innerHTML = `<h3 class="fc" style="font-size:1.4rem;font-weight:900;color:#fda4af;text-transform:uppercase;">ELIMINADO EN ${rN[S.rIdx]}</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;"><button type="button" class="btn" data-action="retry-tourney">Reintentar Súper 8</button><button type="button" class="btn btn-gold" data-action="go-home">Nuevo Draft</button></div>`;
+        } else { bnEl.classList.add("hidden"); playB.classList.remove("hidden"); playB.textContent = `JUGAR ${rN[S.rIdx]}`; }
+
+        brEl.innerHTML = [{ t:"Cuartos de Final", l:S.bracket.qf }, { t:"Semifinales", l:S.bracket.sf }, { t:"Final", l:S.bracket.f }].map(c => `<div style="background:#0a111d;border:1px solid #1e2e49;border-radius:9px;padding:10px;"><div class="fc" style="font-size:.78rem;font-weight:900;color:var(--gold);text-transform:uppercase;text-align:center;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid #18253b;">${c.t}</div><div style="display:flex;flex-direction:column;gap:8px;">${c.l.map(m => {
+          const isU = m.a === S.club || m.b === S.club;
+          const row = (ck, sc, w) => !ck ? `<div style="display:flex;justify-content:space-between;padding:4px 0;color:#64748b;font-size:.79rem;"><span>Por definir</span><span>-</span></div>` : `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-weight:${w?'800':'600'};color:${w?'#fff':(m.w?'#64748b':'#dce4f0')};"><span class="fc" style="font-size:.92rem;text-transform:uppercase;">${CLUBS[ck].name} <small style="color:var(--gold);">(${ck===S.club?uOvr:clubOvr(ck)})</small></span><span class="fc tabn" style="font-size:1.05rem;font-weight:900;color:${w?'var(--gold-hi)':'inherit'};">${sc!==null?sc:'-'}</span></div>`;
+          return `<div style="padding:7px 9px;border-radius:8px;background:${isU?'#15233b':'#0e1727'};border:1px solid ${isU?'var(--gold)':'#1d2c46'};">${row(m.a, m.sa, m.w&&m.w===m.a)}<div style="border-top:1px solid #1a2840;">${row(m.b, m.sb, m.w&&m.w===m.b)}</div>${m.note?`<div class="fc" style="font-size:.67rem;color:var(--celeste);text-align:right;margin-top:2px;text-transform:uppercase;">${m.note}</div>`:''}</div>`;
+        }).join("")}</div></div>`).join("");
+      } else {
+        brEl.classList.add("hidden"); ldEl.classList.remove("hidden");
+        document.getElementById("hub-kicker").textContent = "ESCALERA DE 5 FINALES + REFUERZOS ÉLITE";
+        document.getElementById("hub-title").textContent = "COPA LEYENDAS";
+        document.getElementById("hub-sub").textContent = `${uc.name} (Media actual: ${uOvr}) · Exigencia: ${dTxt}`;
+        modeB.textContent = "Ir a Súper 8";
+        if (S.rfOpen && !S.champ && !S.out) renderReinforce(rfEl); else rfEl.classList.add("hidden");
+
+        if (S.champ) {
+          playB.classList.add("hidden"); bnEl.classList.remove("hidden");
+          bnEl.style.cssText = "padding:14px;border-radius:10px;margin-bottom:13px;background:#211a0a;border:2px solid var(--gold);";
+          bnEl.innerHTML = `<h3 class="fc" style="font-size:1.55rem;font-weight:900;color:var(--gold-hi);text-transform:uppercase;">CAMPEÓN INVICTO DE LA COPA LEYENDAS</h3><p style="font-size:.84rem;margin:4px 0 10px;">Venciste las 5 finales históricas incluyendo a Los Gladiadores Leyendas Doradas.</p><button type="button" class="btn btn-gold" data-action="go-home">Nuevo Draft</button>`;
+        } else if (S.out) {
+          playB.classList.add("hidden"); bnEl.classList.remove("hidden");
+          bnEl.style.cssText = "padding:14px;border-radius:10px;margin-bottom:13px;background:#291218;border:1.5px solid #882639;";
+          bnEl.innerHTML = `<h3 class="fc" style="font-size:1.4rem;font-weight:900;color:#fda4af;text-transform:uppercase;">DERROTA EN FINAL ${S.legIdx + 1} DE 5</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;"><button type="button" class="btn" data-action="retry-tourney">Reintentar Copa Leyendas</button><button type="button" class="btn btn-gold" data-action="go-home">Nuevo Draft</button></div>`;
+        } else { bnEl.classList.add("hidden"); playB.classList.toggle("hidden", S.rfOpen); playB.textContent = `JUGAR FINAL ${S.legIdx + 1} / 5`; }
+
+        ldEl.innerHTML = LEGENDS.map((st, i) => {
+          const r = S.legRes[i], cur = i === S.legIdx && !S.champ && !S.out;
+          return `<div style="padding:10px;border-radius:9px;background:${cur?'#16253f':'#0a111d'};border:1.5px solid ${cur?'var(--gold)':r?'#285e46':'#1d2c46'};"><div class="fc" style="font-size:.71rem;font-weight:900;color:${cur?'var(--gold-hi)':'var(--celeste)'};text-transform:uppercase;">FINAL ${st.step} / 5 · OVR ${st.ovr}</div><div style="display:flex;align-items:center;gap:7px;margin:6px 0;">${crestSVG(st.ck, 24, 27)}<div class="fc" style="font-size:.94rem;font-weight:900;text-transform:uppercase;line-height:1.1;">${st.title}</div></div><div class="fc tabn" style="font-size:.8rem;font-weight:800;color:${r?'#6ee7b7':'var(--muted)'};">${r?`TRIUNFO ${r}`:(cur?'Próximo rival':'Bloqueado')}</div></div>`;
+        }).join("");
+      }
+    }
+
+    function renderReinforce(box) {
+      box.classList.remove("hidden"); S.rfLock = false;
+      if (!S.rfQ) S.rfQ = drawQ("H");
+      box.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;"><span class="fc" style="font-size:.76rem;font-weight:900;color:var(--celeste);text-transform:uppercase;">RONDA DE REFUERZO ÉLITE POR VICTORIA</span><button type="button" class="btn" data-action="rf-close" style="padding:4px 9px;font-size:.73rem;">Omitir</button></div><p style="font-size:.94rem;font-weight:700;margin-bottom:9px;">${S.rfQ.q}</p><div id="rf-opts" class="opts-g">${S.rfQ.opts.map((o, i) => `<button type="button" class="obtn" data-action="rf-ans" data-i="${i}"><span class="np">${o.t}</span></button>`).join("")}</div><div id="rf-res" class="hidden" style="margin-top:10px;"></div>`;
+    }
+
+    /* 9. MOTOR DE PARTIDO EN VIVO (9 SITUACIONES TÁCTICAS) */
+    function simAI(m) {
+      const ra = clubOvr(m.a), rb = clubOvr(m.b);
+      let sa = 23 + Math.floor(Math.random() * 8) + Math.round((ra - rb) * 0.3);
+      let sb = 23 + Math.floor(Math.random() * 8) + Math.round((rb - ra) * 0.3);
+      let note = "";
+      if (sa === sb) { if (Math.random() < 0.5) { sa += 2; sb += 1; note = "Suplementario"; } else { sb += 1; note = "Penales 7m"; } }
+      m.sa = sa; m.sb = sb; m.w = sa > sb ? m.a : m.b; m.note = note;
+    }
+
+    function startMatch() {
+      sfx("whistle");
+      const uOvr = squadOvr();
+      let oppKey, oppName, oppOvr, oppAI, oppGK, stageTxt, ref = null;
+      if (S.mode === "super8") {
+        const rk = ["qf","sf","f"][S.rIdx], rn = ["CUARTOS DE FINAL · SÚPER 8","SEMIFINAL · SÚPER 8","GRAN FINAL · SÚPER 8"][S.rIdx];
+        ref = S.bracket[rk].find(m => m.a === S.club || m.b === S.club);
+        oppKey = ref.a === S.club ? ref.b : ref.a;
+        const base = clubOvr(oppKey);
+        oppOvr = S.diff === "implacable" ? Math.min(97, Math.max(base + 3, uOvr + 2)) : Math.round(Math.max(base, uOvr * 0.65 + base * 0.35));
+        oppName = CLUBS[oppKey].name; oppAI = CLUBS[oppKey].ai; oppGK = CLUBS[oppKey].gk; stageTxt = rn;
+      } else {
+        const st = LEGENDS[S.legIdx];
+        oppKey = st.ck; oppName = st.title;
+        oppOvr = S.diff === "implacable" ? Math.min(98, st.ovr + 2) : Math.max(st.ovr, uOvr - 1);
+        oppAI = st.ai; oppGK = st.gk; stageTxt = `COPA LEYENDAS · FINAL ${st.step} / 5`;
+      }
+      const ps = {};
+      POS.forEach(p => { ps[p.code] = { energy:100, goals:0, marked:false, excl:0 }; });
+      const mid = shuf([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 5);
+      const sched = [{ min:10, sc:mid[0] }, { min:20, sc:mid[1] }, { min:32, sc:mid[2] }, { min:43, sc:mid[3] }, { min:52, sc:mid[4] }, { min:59, sc:9 }];
+
+      S.match = { ref, oppKey, oppName, oppOvr, oppAI, oppGK, hs:0, as:0, min:0, max:60, phase:"reg", paused:false, waiting:false, tm:1, ps, lastPos:null, sameCount:0, sched, sIdx:0, feed:[] };
+      document.getElementById("m-stage").textContent = stageTxt;
+      document.getElementById("m-diff").textContent = S.diff === "implacable" ? "ÉLITE IMPLACABLE" : "LIGA DE HONOR";
+      document.getElementById("m-hcrest").innerHTML = crestSVG(S.club, 30, 34);
+      document.getElementById("m-hname").textContent = CLUBS[S.club].name;
+      document.getElementById("m-hovr").textContent = `MEDIA ${uOvr}`;
+      document.getElementById("m-acrest").innerHTML = crestSVG(oppKey, 30, 34);
+      document.getElementById("m-aname").textContent = oppName;
+      document.getElementById("m-aovr").textContent = `MEDIA ${oppOvr}`;
+      document.getElementById("m-tacbox").classList.add("hidden");
+      document.getElementById("btn-mback").classList.add("hidden");
+      document.getElementById("btn-mpause").classList.remove("hidden");
+      document.getElementById("btn-mpause").textContent = "PAUSAR RELOJ";
+      logFeed(0, `Comienza el partido: ${CLUBS[S.club].name} vs ${oppName}.`, "gold");
+      syncMatchUI(); setScreen("match"); runClock();
+    }
+
+    const runClock = () => { if (S.timer) clearInterval(S.timer); S.timer = setInterval(tickMatch, S.fast ? 340 : 680); };
+    function logFeed(min, txt, tone = "") {
+      S.match.feed.unshift({ min, txt, tone });
+      document.getElementById("m-feed").innerHTML = S.match.feed.map(f => `<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);color:${f.tone==='goal'?'#6ee7b7':f.tone==='opp'?'#fda4af':f.tone==='gold'?'#f7d97e':'#dce4f0'};"><strong class="fc tabn" style="color:var(--celeste);margin-right:6px;">${String(f.min).padStart(2,"0")}'</strong>${f.txt}</div>`).join("");
+    }
+
+    function syncMatchUI() {
+      const m = S.match; if (!m) return;
+      document.getElementById("m-hsc").textContent = m.hs;
+      document.getElementById("m-asc").textContent = m.as;
+      document.getElementById("m-clk").textContent = `${String(m.min).padStart(2,"0")}:00`;
+      document.getElementById("m-per").textContent = m.phase === "ot" ? "SUP" : m.phase === "pen" ? "7M" : (m.min <= 30 ? "1°T" : "2°T");
+      document.getElementById("txt-tm").textContent = `MINUTO TÉCNICO (${m.tm})`;
+      document.getElementById("btn-timeout").disabled = m.tm <= 0 || m.phase === "done";
+
+      document.getElementById("m-seven").innerHTML = POS.map(pos => {
+        const p = S.squad[pos.code], st = m.ps[pos.code];
+        const ec = st.energy >= 70 ? "#34d399" : st.energy >= 50 ? "#f59e0b" : "#ef4444";
+        const tag = st.excl > 0 ? `<span style="background:#7f1d1d;color:#fecaca;padding:1px 5px;border-radius:3px;font-size:.62rem;font-weight:900;">2 MIN</span>`
+          : st.marked ? `<span style="background:#7c2d12;color:#fed7aa;padding:1px 5px;border-radius:3px;font-size:.62rem;font-weight:900;">MARCADO</span>`
+          : `<span style="background:#132e22;color:#86efac;padding:1px 5px;border-radius:3px;font-size:.62rem;font-weight:800;">LIBRE</span>`;
+        return `<div style="padding:6px 7px;border-radius:7px;background:#080e18;border:1px solid ${st.excl>0?'#dc2626':st.marked?'#ea580c':'#1d2c46'};"><div class="fc" style="display:flex;justify-content:space-between;align-items:center;gap:3px;"><span style="font-size:.71rem;font-weight:900;color:var(--celeste);">${pos.code} · ${p.ovr}</span>${tag}</div><div class="fc" style="font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0;">${p.name}</div><div style="height:5px;border-radius:99px;background:#162238;overflow:hidden;"><div style="height:100%;width:${Math.round(st.energy)}%;background:${ec};"></div></div><div class="fc tabn" style="display:flex;justify-content:space-between;font-size:.67rem;color:var(--muted);margin-top:2px;"><span>${Math.round(st.energy)}%</span><span style="color:var(--gold-hi);">G:${st.goals}</span></div></div>`;
+      }).join("");
+
+      document.getElementById("m-scorers").innerHTML = POS.map(pos => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span><strong class="fc" style="color:var(--celeste);margin-right:5px;">${pos.code}</strong>${S.squad[pos.code].name}</span><span class="fc tabn" style="font-weight:800;color:var(--gold-hi);">${m.ps[pos.code].goals} G</span></div>`).join("");
+    }
+
+    function usePlayer(code) {
+      const m = S.match, st = m.ps[code]; if (!st) return;
+      st.energy = Math.max(18, st.energy - 18);
+      if (m.lastPos === code) m.sameCount++; else { m.lastPos = code; m.sameCount = 1; }
+      if (m.sameCount >= 2 && code !== "ARQ") {
+        POS.forEach(k => { m.ps[k.code].marked = false; });
+        st.marked = true;
+        logFeed(m.min, `El DT rival ordena MARCA PERSONAL sobre ${S.squad[code].name} (${code}).`, "opp");
+      }
+    }
+
+    function pMod(code) {
+      const m = S.match, st = m.ps[code];
+      let mod = st.energy < 55 ? -0.18 : (st.energy < 72 ? -0.07 : 0);
+      if (st.excl > 0) mod -= 0.25;
+      const anyM = POS.some(k => m.ps[k.code].marked);
+      if (st.marked) mod -= 0.24; else if (anyM && code !== "ARQ") mod += 0.10;
+      return mod;
+    }
+
+    function tickMatch() {
+      const m = S.match;
+      if (!m || m.paused || m.waiting || m.phase === "done") return;
+      m.min += 1;
+      POS.forEach(pos => {
+        if (pos.code !== "ARQ") m.ps[pos.code].energy = Math.max(25, m.ps[pos.code].energy - 0.5);
+        if (m.ps[pos.code].excl > 0) m.ps[pos.code].excl--;
+      });
+      if (m.min === 30 && m.phase === "reg") {
+        POS.forEach(pos => { m.ps[pos.code].energy = Math.min(100, m.ps[pos.code].energy + 12); });
+        logFeed(30, `Entretiempo (${m.hs}-${m.as}). El plantel recupera +12% de energía.`, "gold");
+      }
+      if (m.min % 2 === 0) {
+        const diff = (squadOvr() - m.oppOvr) * 0.013;
+        const fC = ["EI","LI","CE","LD","ED","PI"].filter(c => m.ps[c].excl === 0);
+        const code = fC[Math.floor(Math.random() * fC.length)] || "CE";
+        const pl = S.squad[code], avgE = fC.reduce((a, c) => a + m.ps[c].energy, 0) / Math.max(1, fC.length);
+        if (Math.random() < Math.min(0.75, Math.max(0.32, 0.52 + diff + (avgE - 72) * 0.002))) {
+          m.hs++; m.ps[code].goals++;
+          logFeed(m.min, pl.isIcon99 ? `¡GOLAZO DE FRANCO VOLPI SIU! Rosca letal al segundo palo.` : `¡Gol de ${pl.name} (${code})!`, "goal");
+        }
+        const oppPl = m.oppAI[Math.floor(Math.random() * m.oppAI.length)];
+        if (Math.random() < Math.min(0.74, Math.max(0.31, 0.52 - diff - (S.squad.ARQ.ovr - 83) * 0.009))) {
+          m.as++; logFeed(m.min, `Gol de ${oppPl} para ${m.oppName}.`, "opp");
+        } else if (Math.random() < 0.26) logFeed(m.min, `¡Atajada de ${S.squad.ARQ.name} en 6 metros!`, "gold");
+      }
+      syncMatchUI();
+
+      if (m.phase === "reg" && m.sIdx < m.sched.length && m.min === m.sched[m.sIdx].min) {
+        openTac(m.sched[m.sIdx++].sc); return;
+      }
+      if (m.min >= m.max) {
+        if (m.hs === m.as) {
+          if (m.phase === "reg") { m.phase = "ot"; m.max = 70; sfx("whistle"); logFeed(60, `¡EMPATE ${m.hs}-${m.as}! Suplementario (2x5').`, "gold"); syncMatchUI(); }
+          else { m.phase = "pen"; openShootout(); }
+        } else endMatch(m.phase === "ot" ? "Suplementario" : "");
+      }
+    }
+
+    const pLbl = (c) => { const p = S.squad[c], st = S.match.ps[c]; return `${p.name} (${c} · ${Math.round(st.energy)}%${st.marked?' · MARCADO':st.energy<55?' · CANSADO':''})`; };
+
+    function resolveTac(code, base, bonus, okMsg, badMsg, emptyG = false) {
+      const m = S.match, p = S.squad[code];
+      const prob = Math.min(0.92, Math.max(0.14, base + bonus + ((p.s.ATA || p.s.ATJ || p.ovr) - 82) * 0.014 + pMod(code) + (S.diff === "implacable" ? -0.05 : 0)));
+      usePlayer(code);
+      if (Math.random() < prob) {
+        if (code !== "ARQ") { m.hs++; m.ps[code].goals++; }
+        sfx("ok"); logFeed(m.min, okMsg, "goal");
+      } else {
+        sfx("bad"); if (emptyG || code === "ARQ") m.as++;
+        logFeed(m.min, emptyG ? `${badMsg} ¡Gol rival de arco a arco sin arquero!` : badMsg, "opp");
+      }
+      m.waiting = false; document.getElementById("m-tacbox").classList.add("hidden"); syncMatchUI();
+    }
+
+    function openTac(sc) {
+      const m = S.match; m.waiting = true; S.tacFn = {}; sfx("whistle");
+      const box = document.getElementById("m-tacbox"); box.classList.remove("hidden");
+      const hd = (k, t, d) => `<div class="fc" style="font-size:.73rem;font-weight:900;color:var(--gold);text-transform:uppercase;">${k} · MINUTO ${m.min}'</div><h3 class="fc" style="font-size:1.32rem;font-weight:900;text-transform:uppercase;margin:2px 0 4px;">${t}</h3><p style="font-size:.83rem;color:#cbd5e1;margin-bottom:10px;line-height:1.4;">${d}</p>`;
+      const mkBtn = (k, html, fn) => { S.tacFn[k] = fn; return `<button type="button" class="obtn" data-action="tac-choice" data-k="${k}"><span class="np">${html}</span></button>`; };
+
+      if (sc === 1) {
+        box.innerHTML = hd("DEFENSA RIVAL 5-1 PROFUNDA", "Avanzado rival sale a 9m sobre tu Central", "Quedan espacios a espaldas del avanzado en 6m y en las esquinas.") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Filtrar al Pivote en 6m:</strong> asistir a ${pLbl("PI")}`, () => resolveTac("PI", .55, .16, `¡Pase interior letal! ${S.squad.PI.name} convierte en 6 metros.`, `${m.oppGK} tapó el giro de ${S.squad.PI.name}.`))}
+          ${mkBtn("b", `<strong>Saltear al Extremo Der.:</strong> abrir rápido a ${pLbl("ED")}`, () => resolveTac("ED", .55, .15, `¡Salteo perfecto! ${S.squad.ED.name} definió desde el extremo.`, `El tiro de ${S.squad.ED.name} dio en el poste.`))}
+          ${mkBtn("c", `<strong>Forzar 1v1 con el Central:</strong> encarar con ${pLbl("CE")}`, () => resolveTac("CE", .50, -.18, `${S.squad.CE.name} quebró al avanzado y marcó.`, `El avanzado de la 5-1 robó ante ${S.squad.CE.name}.`))}</div>`;
+      } else if (sc === 2) {
+        box.innerHTML = hd("MURO DEFENSIVO 6-0 CERRADO", "Seis defensores hundidos sobre la línea de 6 metros", "Bloquean al pivote, pero conceden tiro exterior de 9 metros.") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Suspensión 9m (LI):</strong> cruce externo para ${pLbl("LI")}`, () => resolveTac("LI", .54, .16, `¡Bomba de 9 metros de ${S.squad.LI.name} sobre el 6-0!`, `${m.oppGK} desvió el fierrazo de ${S.squad.LI.name}.`))}
+          ${mkBtn("b", `<strong>Lanzamiento 9m (LD):</strong> permuta para ${pLbl("LD")}`, () => resolveTac("LD", .54, .16, `¡Permuta y misil de ${S.squad.LD.name} al ángulo!`, `El bloqueo central tapó a ${S.squad.LD.name}.`))}
+          ${mkBtn("c", `<strong>Forzar pase al Pivote:</strong> arriesgar con ${pLbl("PI")}`, () => resolveTac("PI", .48, -.18, `${S.squad.PI.name} giró entre tres y anotó.`, `Pase interceptado en el muro 6-0.`))}</div>`;
+      } else if (sc === 3) {
+        const star = ["LI","CE","LD","ED","EI"].sort((a, b) => S.squad[b].ovr - S.squad[a].ovr)[0], alt = star === "EI" ? "LD" : "EI";
+        box.innerHTML = hd("DEFENSA MIXTA 5+1", `Marca personal persiguiendo a ${S.squad[star].name}`, "Quedan grandes espacios 5 contra 5 para el resto.") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Usar de señuelo y atacar 5v5:</strong> definir con ${pLbl(alt)}`, () => resolveTac(alt, .56, .17, `¡Señuelo perfecto! ${S.squad[alt].name} aprovechó el hueco 5v5.`, `${m.oppGK} contuvo ante ${S.squad[alt].name}.`))}
+          ${mkBtn("b", `<strong>Desdoblamiento interior:</strong> conectar con ${pLbl("PI")}`, () => resolveTac("PI", .55, .15, `¡Gran conexión en 6m con ${S.squad.PI.name}!`, `Falta en ataque en la cortina.`))}
+          ${mkBtn("c", `<strong>Forzar con el marcado:</strong> insistir con ${pLbl(star)}`, () => resolveTac(star, .48, -.20, `¡Jerarquía pura de ${S.squad[star].name} pese a la marca!`, `La marca 5+1 frenó a ${S.squad[star].name}.`))}</div>`;
+      } else if (sc === 4) {
+        box.innerHTML = hd("AVISO DE JUEGO PASIVO", "¡Mano arriba arbitral! Quedan solo 2 pases", "Hay que lanzar de inmediato antes de perder la posesión.") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Tiro sorpresivo de cadera:</strong> recurso de ${pLbl("CE")}`, () => resolveTac("CE", .54, .14, `¡Tiro de cadera rasante de ${S.squad.CE.name} antes del pasivo!`, `El tiro de cadera salió desviado.`))}
+          ${mkBtn("b", `<strong>Fly aéreo sobre 6 metros:</strong> colgar pase a ${pLbl("EI")}`, () => resolveTac("EI", .52, .16, `¡FLY ESPECTACULAR de ${S.squad.EI.name} venciendo el pasivo!`, `No conectaron el Fly y cobraron pasivo.`))}
+          ${mkBtn("c", `<strong>Rectificado externo:</strong> suspensión de ${pLbl("LD")}`, () => resolveTac("LD", .53, .12, `¡Rectificado de ${S.squad.LD.name} al límite del pasivo!`, `${m.oppGK} tapó el último tiro del pasivo.`))}</div>`;
+      } else if (sc === 5) {
+        m.ps.LI.excl = 2; syncMatchUI();
+        box.innerHTML = hd("EXCLUSIÓN PROPIA (5 VS 6)", `${S.squad.LI.name} recibe 2 minutos de exclusión`, "¿Sacás al arquero para atacar 6 vs 6 a arco vacío o cuidás tu valla?") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Atacar 6v6 sin arquero (Arco vacío):</strong> abrir a ${pLbl("ED")}`, () => resolveTac("ED", .57, .16, `¡6v6 limpio con arco vacío! Gol de ${S.squad.ED.name}.`, `Tapó ${m.oppGK} ante ${S.squad.ED.name}.`, true))}
+          ${mkBtn("b", `<strong>Mantener arquero (5v6 seguro):</strong> atacar con ${pLbl("CE")}`, () => resolveTac("CE", .48, .04, `¡Golazo heroico en inferioridad 5v6 de ${S.squad.CE.name}!`, `No entró el 5v6, pero ${S.squad.ARQ.name} cuida el arco.`))}</div>`;
+      } else if (sc === 6) {
+        box.innerHTML = hd("SUPERIORIDAD NUMÉRICA (6 VS 5)", `Exclusión de 2 minutos en ${m.oppName}`, "Tenés un hombre de más para generar superioridad clara.") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Circular hasta la esquina libre:</strong> definir con ${pLbl("EI")}`, () => resolveTac("EI", .58, .17, `¡Superioridad por extremo! ${S.squad.EI.name} no perdonó en el 6v5.`, `${m.oppGK} achicó el ángulo ante ${S.squad.EI.name}.`))}
+          ${mkBtn("b", `<strong>Doble pivote interior:</strong> hundir y pasar a ${pLbl("PI")}`, () => resolveTac("PI", .57, .15, `¡Superioridad interior! Gol de ${S.squad.PI.name} en 6m.`, `Palo en el tiro interior de ${S.squad.PI.name}.`))}</div>`;
+      } else if (sc === 7) {
+        box.innerHTML = hd("TRANSICIÓN Y CONTRAATAQUE", "Robo defensivo con el rival mal parado", "Podés lanzar pase largo directo o subir en segunda oleada.") + `<div class="opts-g">
+          ${mkBtn("a", `<strong>Primera oleada directa:</strong> correr con ${pLbl("ED")}`, () => resolveTac("ED", .56, .15, `¡Contraataque relámpago definido por ${S.squad.ED.name}!`, `Pase largo impreciso en la contra.`))}
+          ${mkBtn("b", `<strong>Segunda oleada colectiva:</strong> conducir con ${pLbl("CE")}`, () => resolveTac("CE", .57, .14, `¡Segunda oleada letal definida por ${S.squad.CE.name}!`, `Repliegue justo de ${m.oppName}.`))}</div>`;
+      } else if (sc === 8) {
+        const stc = Math.random() < 0.5 ? "adelantado" : "bajo_palos";
+        const hint = stc === "adelantado" ? `${m.oppGK} sale a la línea de 4 metros achicando ángulos bajos.` : `${m.oppGK} se queda hundido bajo palos esperando vaselina.`;
+        const shs = ["ED","EI","CE","LI","LD"].sort((a, b) => (S.squad[b].s.PEN || 80) - (S.squad[a].s.PEN || 80));
+        S.tacFn.penStance = stc;
+        box.innerHTML = hd("PENAL DE 7 METROS A FAVOR", "Ejecución desde los 7 metros", hint) +
+          `<div style="margin-bottom:8px;"><label class="fc" style="font-size:.76rem;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px;">Ejecutante:</label><select id="pen-sh">${shs.map(c => `<option value="${c}">${S.squad[c].name} (${c} · PEN ${S.squad[c].s.PEN} · Energía ${Math.round(m.ps[c].energy)}%)</option>`).join("")}</select></div>
+          <div class="garch"><div class="zg">
+            <button type="button" class="zbtn" data-action="pen-zone" data-z="tl">Ángulo Izq.</button>
+            <button type="button" class="zbtn" data-action="pen-zone" data-z="vas">Vaselina</button>
+            <button type="button" class="zbtn" data-action="pen-zone" data-z="tr">Ángulo Der.</button>
+            <button type="button" class="zbtn" data-action="pen-zone" data-z="bl">Raso Izq.</button>
+            <button type="button" class="zbtn" data-action="pen-zone" data-z="mid">Entre Piernas</button>
+            <button type="button" class="zbtn" data-action="pen-zone" data-z="br">Raso Der.</button>
+          </div></div>`;
+      } else {
+        if (m.hs > m.as) {
+          const gk = S.squad.ARQ;
+          box.innerHTML = hd("MINUTO 59' · PENAL 7M EN CONTRA", `Penal para ${m.oppName} en el cierre`, `${gk.name} (PEN ${gk.s.PEN}) defiende la ventaja:`) + `<div class="opts-g">
+            ${mkBtn("a", `<strong>Salir a 4 metros achicando ángulo</strong>`, () => resolveTac("ARQ", .36, .10, `¡ATAJADÓN MONUMENTAL DE ${gk.name} EN 4 METROS!`, `Gol de penal de ${m.oppName}.`))}
+            ${mkBtn("b", `<strong>Amagar un poste y volar al cruzado</strong>`, () => resolveTac("ARQ", .38, .12, `¡LO ADIVINÓ ${gk.name} VOLANDO AL PALO CRUZADO!`, `Gol de penal de ${m.oppName}.`))}
+            ${mkBtn("c", `<strong>Aguantar firme bajo palos esperando vaselina</strong>`, () => resolveTac("ARQ", .35, .10, `¡SE QUEDÓ PARADO ${gk.name} Y CONTUVO EL GLOBO!`, `Gol de penal de ${m.oppName}.`))}</div>`;
+        } else {
+          const hv = S.squad.ED && S.squad.ED.isIcon99;
+          box.innerHTML = hd("MINUTO 59' · PIZARRA FINAL", "Última posesión para definir el partido", "Elegí un jugador libre y con buena energía:") + `<div class="opts-g">
+            ${mkBtn("a", `<strong>${hv?'Rosca GOAT de Franco Volpi Siu':'Vuelo desde Extremo Der.'}:</strong> ${pLbl("ED")}`, () => resolveTac("ED", .56, hv?.24:.14, `¡AGONÍA Y GOLAZO DE ${S.squad.ED.name} EN EL 59'!`, `${m.oppGK} salvó ante ${S.squad.ED.name}.`))}
+            ${mkBtn("b", `<strong>Cruce central y penetración:</strong> ${pLbl("CE")}`, () => resolveTac("CE", .55, .14, `¡${S.squad.CE.name} rompió al medio y marcó sobre la hora!`, `Cerraron justo a ${S.squad.CE.name}.`))}
+            ${mkBtn("c", `<strong>Giro interior en 6 metros:</strong> ${pLbl("PI")}`, () => resolveTac("PI", .55, .14, `¡${S.squad.PI.name} giró en 6m y selló el gol decisivo!`, `Travesaño en el giro de ${S.squad.PI.name}.`))}
+            ${mkBtn("d", `<strong>Misil externo de 9 metros:</strong> ${pLbl("LI")}`, () => resolveTac("LI", .55, .14, `¡CAÑONAZO DE ${S.squad.LI.name} SOBRE LA CHICHARRA!`, `Bloqueo defensivo sobre ${S.squad.LI.name}.`))}</div>`;
+        }
+      }
+    }
+
+    function openShootout() {
+      const m = S.match; m.waiting = true; S.tacFn = {};
+      const box = document.getElementById("m-tacbox"); box.classList.remove("hidden");
+      const gk = S.squad.ARQ, sh = S.squad.ED.s.PEN >= S.squad.CE.s.PEN ? S.squad.ED : S.squad.CE;
+      const runP = (b) => {
+        if (Math.random() < 0.52 + (((sh.s.PEN + gk.s.PEN) / 2) - 82) * 0.015 + b) { m.hs++; sfx("goat"); logFeed(70, `¡${gk.name} atajó y ${sh.name} liquidó la serie de 7m!`, "goal"); }
+        else { m.as++; sfx("bad"); logFeed(70, `${m.oppName} ganó la definición por penales.`, "opp"); }
+        box.classList.add("hidden"); m.waiting = false; endMatch("Penales 7m");
+      };
+      S.tacFn.p1 = () => runP(0.05); S.tacFn.p2 = () => runP(0.03);
+      box.innerHTML = `<div class="fc" style="font-size:.75rem;font-weight:900;color:var(--gold);text-transform:uppercase;">DEFINICIÓN POR PENALES DE 7 METROS</div><h3 class="fc" style="font-size:1.35rem;font-weight:900;text-transform:uppercase;margin:3px 0 8px;">Quinto penal decisivo: ${sh.name} y ${gk.name}</h3><div class="opts-g"><button type="button" class="obtn" data-action="tac-choice" data-k="p1"><span class="np"><strong>Asegurar fuerte y abajo al poste</strong></span></button><button type="button" class="obtn" data-action="tac-choice" data-k="p2"><span class="np"><strong>Amague de brazo y ángulo superior</strong></span></button></div>`;
+    }
+
+    function endMatch(note) {
+      const m = S.match; m.phase = "done"; if (S.timer) clearInterval(S.timer); sfx("whistle");
+      const won = m.hs > m.as;
+      if (S.mode === "super8") {
+        const r = m.ref;
+        if (r.a === S.club) { r.sa = m.hs; r.sb = m.as; } else { r.sb = m.hs; r.sa = m.as; }
+        r.w = won ? S.club : m.oppKey; r.note = note;
+        const rk = ["qf","sf","f"][S.rIdx];
+        S.bracket[rk].forEach(o => { if (o !== r && !o.w) simAI(o); });
+        if (won) {
+          if (rk === "qf") { S.bracket.sf[0].a = S.bracket.qf[0].w; S.bracket.sf[0].b = S.bracket.qf[1].w; S.bracket.sf[1].a = S.bracket.qf[2].w; S.bracket.sf[1].b = S.bracket.qf[3].w; S.rIdx = 1; }
+          else if (rk === "sf") { S.bracket.f[0].a = S.bracket.sf[0].w; S.bracket.f[0].b = S.bracket.sf[1].w; S.rIdx = 2; }
+          else S.champ = true;
+        } else S.out = true;
+      } else {
+        if (won) { S.legRes[S.legIdx] = `${m.hs}-${m.as}`; if (S.legIdx >= 4) S.champ = true; else { S.legIdx++; S.rfOpen = true; S.rfQ = null; } }
+        else S.out = true;
+      }
+      logFeed(m.min, won ? `FINAL: ¡VICTORIA ${m.hs}-${m.as}!` : `FINAL: Derrota ${m.hs}-${m.as}.`, won ? "gold" : "opp");
+      document.getElementById("btn-mpause").classList.add("hidden");
+      document.getElementById("btn-mback").classList.remove("hidden");
+      syncMatchUI();
+    }
+
+    /* 10. RACHA TRIVIA Y GALERÍA */
+    function startStreak() { S.sk.cur = 0; S.sk.lives = 3; nextStreakQ(); }
+    function nextStreakQ() {
+      S.sk.lock = false;
+      document.getElementById("sk-curr").textContent = S.sk.cur;
+      document.getElementById("sk-lives").textContent = `${S.sk.lives} / 3`;
+      document.getElementById("sk-best").textContent = S.sk.best;
+      const md = document.getElementById("sk-mode").value;
+      const lv = md === "PROG" ? (S.sk.cur < 4 ? "E" : (S.sk.cur < 9 ? "M" : "H")) : md;
+      document.getElementById("sk-badge").textContent = `${{E:"FÁCIL",M:"MEDIA",H:"MUY DIFÍCIL"}[lv]} · PREGUNTA #${S.sk.cur + 1}`;
+      const q = drawQ(lv); S.sk.q = q;
+      document.getElementById("sk-qtext").textContent = q.q;
+      document.getElementById("sk-fb").classList.add("hidden");
+      document.getElementById("sk-next").innerHTML = "";
+      document.getElementById("sk-opts").innerHTML = q.opts.map((o, i) => `<button type="button" class="obtn" data-action="sk-ans" data-i="${i}"><span class="np">${o.t}</span></button>`).join("");
+    }
+
+    function renderCatalog() {
+      const pills = ["TODOS","ARQ","EI","LI","CE","LD","ED","PI"];
+      document.getElementById("cat-pills").innerHTML = pills.map(c => `<button type="button" class="btn ${S.catPos===c?'btn-gold':''}" data-action="cat-pos" data-pos="${c}" style="padding:5px 10px;font-size:.78rem;">${c} (${c==="TODOS"?PLAYERS.length:PLAYERS.filter(p=>p.pos===c||p.alt===c).length})</button>`).join("");
+      const q = (document.getElementById("cat-q").value || "").trim().toLowerCase(), tr = document.getElementById("cat-tier").value, cl = document.getElementById("cat-club").value;
+      const list = PLAYERS.filter(p => (S.catPos === "TODOS" || p.pos === S.catPos || p.alt === S.catPos) && (tr === "ALL" || p.tier === tr) && (cl === "ALL" || p.club === cl) && (!q || p.name.toLowerCase().includes(q) || p.clubTxt.toLowerCase().includes(q))).sort((a, b) => b.ovr - a.ovr);
+      document.getElementById("cat-total").textContent = `${list.length} CARTAS`;
+      document.getElementById("cat-grid").innerHTML = list.map(p => cardHTML(p)).join("");
+    }
+
+    /* 11. ÚNICO LISTENER GLOBAL DELEGADO (INFALIBLE EN MÓVIL Y PC) */
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn || btn.disabled) return;
+      const act = btn.getAttribute("data-action");
+
+      if (act === "tab") { sfx("tap"); setTab(btn.getAttribute("data-tab")); }
+      else if (act === "toggle-sfx") { sfxOn = !sfxOn; btn.textContent = sfxOn ? "SFX ON" : "SFX OFF"; if (sfxOn) sfx("tap"); }
+      else if (act === "reset-deck") { seen.clear(); saveDeck(); sfx("tap"); }
+      else if (act === "set-mode") {
+        S.mode = btn.getAttribute("data-mode"); sfx("tap");
+        const s8 = S.mode === "super8";
+        document.getElementById("tm-super8").classList.toggle("sg", s8);
+        document.getElementById("tm-leyendas").classList.toggle("sg", !s8);
+        document.getElementById("tb-super8").textContent = s8 ? "ACTIVO" : "ELEGIR";
+        document.getElementById("tb-super8").style.cssText = `font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:4px;background:${s8?'var(--gold)':'#19273e'};color:${s8?'#150e00':'#94a3b8'};`;
+        document.getElementById("tb-leyendas").textContent = !s8 ? "ACTIVO" : "ELEGIR";
+        document.getElementById("tb-leyendas").style.cssText = `font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:4px;background:${!s8?'var(--gold)':'#19273e'};color:${!s8?'#150e00':'#94a3b8'};`;
+      }
+      else if (act === "set-diff") {
+        S.diff = btn.getAttribute("data-diff"); sfx("tap");
+        const cp = S.diff === "competitivo";
+        document.getElementById("dm-comp").classList.toggle("sb", cp);
+        document.getElementById("dm-imp").classList.toggle("sb", !cp);
+        document.getElementById("db-comp").textContent = cp ? "ACTIVO" : "ELEGIR";
+        document.getElementById("db-comp").style.cssText = `font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:4px;background:${cp?'var(--celeste)':'#19273e'};color:${cp?'#041322':'#94a3b8'};`;
+        document.getElementById("db-imp").textContent = !cp ? "ACTIVO" : "ELEGIR";
+        document.getElementById("db-imp").style.cssText = `font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:4px;background:${!cp?'var(--celeste)':'#19273e'};color:${!cp?'#041322':'#94a3b8'};`;
+      }
+      else if (act === "set-club") { S.club = btn.getAttribute("data-ck"); sfx("tap"); renderHome(); }
+      else if (act === "start-draft") { sfx("whistle"); startDraft(); }
+      else if (act === "quick-draft") { sfx("whistle"); quickDraft(); }
+      else if (act === "ans-draft") answerDraft(parseInt(btn.getAttribute("data-i"), 10));
+      else if (act === "next-dstage") { S.dStage++; renderDraftQ(); }
+      else if (act === "open-picks") openPicks();
+      else if (act === "auto-promesa") {
+        const c = POS[S.dIdx].code;
+        let pool = PLAYERS.filter(p => elig(p, c) && p.tier === "promesa");
+        if (!pool.length) pool = PLAYERS.filter(p => elig(p, c) && !p.isIcon99);
+        confirmPick(pool[Math.floor(Math.random() * pool.length)]);
+      }
+      else if (act === "pick-card") {
+        const p = PLAYERS.find(x => x.id === btn.getAttribute("data-pid"));
+        if (p) confirmPick(p);
+      }
+      else if (act === "switch-hub-mode") { S.mode = S.mode === "super8" ? "leyendas" : "super8"; sfx("tap"); initTourney(); }
+      else if (act === "toggle-squad") document.getElementById("hub-drawer").classList.toggle("hidden");
+      else if (act === "play-match") startMatch();
+      else if (act === "retry-tourney") initTourney();
+      else if (act === "go-home") setScreen("home");
+      else if (act === "rf-close") { S.rfOpen = false; S.rfQ = null; renderHub(); }
+      else if (act === "rf-ans") {
+        if (S.rfLock) return; S.rfLock = true;
+        const i = parseInt(btn.getAttribute("data-i"), 10), q = S.rfQ;
+        const bs = document.querySelectorAll("#rf-opts .obtn");
+        bs.forEach(b => { b.disabled = true; });
+        bs[q.opts.findIndex(o => o.ok)].classList.add("ok");
+        const res = document.getElementById("rf-res"); res.classList.remove("hidden");
+        if (q.opts[i].ok) {
+          sfx("goat");
+          const ups = shuf(PLAYERS.filter(p => (p.tier === "elite" || p.tier === "especial") && !S.picked.has(p.id) && S.squad[p.pos] && p.ovr > S.squad[p.pos].ovr)).slice(0, 3);
+          res.innerHTML = ups.length
+            ? `<p style="color:#6ee7b7;font-size:.85rem;font-weight:700;margin-bottom:8px;">¡Correcto! Elegí 1 refuerzo Élite para mejorar tu titular:</p><div class="cwrap">${ups.map(u => cardHTML(u, { action:"rf-pick", slot:u.pos })).join("")}</div>`
+            : `<p style="color:#6ee7b7;font-size:.85rem;margin-bottom:8px;">¡Correcto! Tu equipo ya tiene el máximo nivel disponible.</p><button type="button" class="btn btn-gold" data-action="rf-close">Continuar</button>`;
+        } else {
+          sfx("bad"); btn.classList.add("bad");
+          res.innerHTML = `<p style="color:#fda4af;font-size:.85rem;margin-bottom:8px;">Incorrecto. ${q.exp}</p><button type="button" class="btn" data-action="rf-close">Continuar</button>`;
+        }
+      }
+      else if (act === "rf-pick") {
+        const up = PLAYERS.find(x => x.id === btn.getAttribute("data-pid"));
+        if (up) { S.squad[up.pos] = up; S.picked.add(up.id); sfx("ok"); }
+        S.rfOpen = false; S.rfQ = null; renderHub();
+      }
+      else if (act === "timeout") {
+        const m = S.match; if (!m || m.tm <= 0 || m.phase === "done") return;
+        m.tm--; m.sameCount = 0; m.lastPos = null;
+        POS.forEach(k => { m.ps[k.code].energy = Math.min(100, m.ps[k.code].energy + 22); m.ps[k.code].marked = false; });
+        sfx("whistle"); logFeed(m.min, `MINUTO TÉCNICO: +22% de energía grupal y se limpian las marcas personales.`, "gold"); syncMatchUI();
+      }
+      else if (act === "match-pause") {
+        if (!S.match) return;
+        S.match.paused = !S.match.paused;
+        btn.textContent = S.match.paused ? "REANUDAR RELOJ" : "PAUSAR RELOJ";
+      }
+      else if (act === "match-speed") {
+        S.fast = !S.fast; btn.textContent = S.fast ? "VELOCIDAD: 2X" : "VELOCIDAD: 1X";
+        if (S.match && S.match.phase !== "done") runClock();
+      }
+      else if (act === "match-back") { setScreen("s8"); renderHub(); }
+      else if (act === "tac-choice") { const fn = S.tacFn[btn.getAttribute("data-k")]; if (fn) fn(); }
+      else if (act === "pen-zone") {
+        const code = document.getElementById("pen-sh").value, z = btn.getAttribute("data-z"), stc = S.tacFn.penStance, m = S.match;
+        let b = 0.08;
+        if (stc === "adelantado" && (z === "vas" || z === "tl" || z === "tr")) b = 0.22;
+        if (stc === "adelantado" && z === "mid") b = -0.10;
+        if (stc === "bajo_palos" && (z === "bl" || z === "br" || z === "tl" || z === "tr")) b = 0.18;
+        if (stc === "bajo_palos" && z === "vas") b = -0.15;
+        resolveTac(code, 0.56, b, `¡GOL DE 7 METROS! ${S.squad[code].name} superó a ${m.oppGK}.`, `¡ATAJÓ ${m.oppGK} el penal de ${S.squad[code].name}!`);
+      }
+      else if (act === "sk-reset") startStreak();
+      else if (act === "sk-next") nextStreakQ();
+      else if (act === "sk-ans") {
+        if (S.sk.lock) return; S.sk.lock = true;
+        const idx = parseInt(btn.getAttribute("data-i"), 10), q = S.sk.q;
+        const bs = document.querySelectorAll("#sk-opts .obtn");
+        bs.forEach(b => { b.disabled = true; });
+        bs[q.opts.findIndex(o => o.ok)].classList.add("ok");
+        const fb = document.getElementById("sk-fb"), nx = document.getElementById("sk-next");
+        fb.classList.remove("hidden");
+        if (q.opts[idx].ok) {
+          sfx("ok"); S.sk.cur++;
+          if (S.sk.cur > S.sk.best) { S.sk.best = S.sk.cur; sSet(BEST_K, S.sk.best); }
+          fb.style.cssText = "margin-top:10px;padding:10px;border-radius:8px;font-size:.85rem;background:#0e291f;border:1px solid #2b6e53;color:#d1fae5;";
+          fb.innerHTML = `<strong>¡CORRECTO!</strong> ${q.exp}`;
+        } else {
+          sfx("bad"); btn.classList.add("bad"); S.sk.lives--;
+          fb.style.cssText = "margin-top:10px;padding:10px;border-radius:8px;font-size:.85rem;background:#291218;border:1px solid #752736;color:#ffe4e6;";
+          fb.innerHTML = `<strong>INCORRECTO:</strong> ${q.exp}`;
+        }
+        document.getElementById("sk-curr").textContent = S.sk.cur;
+        document.getElementById("sk-lives").textContent = `${S.sk.lives} / 3`;
+        document.getElementById("sk-best").textContent = S.sk.best;
+        nx.innerHTML = S.sk.lives > 0
+          ? `<button type="button" class="btn btn-gold" data-action="sk-next">SIGUIENTE PREGUNTA</button>`
+          : `<button type="button" class="btn btn-gold" data-action="sk-reset">FIN DE RACHA (${S.sk.cur}) · JUGAR DE NUEVO</button>`;
+      }
+      else if (act === "cat-pos") { S.catPos = btn.getAttribute("data-pos"); renderCatalog(); }
+      else if (act === "cat-reset") {
+        S.catPos = "TODOS"; document.getElementById("cat-q").value = "";
+        document.getElementById("cat-tier").value = "ALL"; document.getElementById("cat-club").value = "ALL";
+        renderCatalog();
+      }
+    });
+
+    document.getElementById("sk-mode").addEventListener("change", startStreak);
+    document.getElementById("cat-q").addEventListener("input", renderCatalog);
+    document.getElementById("cat-tier").addEventListener("change", renderCatalog);
+    document.getElementById("cat-club").addEventListener("change", renderCatalog);
+
+    syncDeck(); renderHome();
+  })();
+  </script>
+</body>
+</html>
